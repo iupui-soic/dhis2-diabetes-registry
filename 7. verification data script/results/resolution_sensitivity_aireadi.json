@@ -1,0 +1,82 @@
+{
+ "participants": 2245,
+ "readings": 6193193,
+ "excursions_15min": {
+  "below 70": 3722,
+  "below 54": 990,
+  "above 180": 26628,
+  "above 250": 6200
+ },
+ "runs_shorter_than_15min": {
+  "below 70": 4791,
+  "below 54": 1242,
+  "above 180": 9936,
+  "above 250": 2472
+ },
+ "fast_change_pairs": 225880,
+ "excursions_recovered_from_flagged_times_pct": {
+  "below 70": 98.3,
+  "below 54": 95.7,
+  "above 180": 99.6,
+  "above 250": 99.4
+ },
+ "by_width": {
+  "15": {
+   "events": 2067998,
+   "readings_per_event": 3.0,
+   "variance_lost_by_means_pct": 1.6,
+   "max_tir_error_points": 0.001,
+   "excursions_seen_in_mean_pct": {
+    "below 70": 99.8,
+    "below 54": 99.8,
+    "above 180": 99.9,
+    "above 250": 99.9
+   },
+   "excursions_seen_in_min_max_pct": {
+    "below 70": 100.0,
+    "below 54": 100.0,
+    "above 180": 100.0,
+    "above 250": 100.0
+   },
+   "fast_changes_with_range_30_pct": 21.5
+  },
+  "30": {
+   "events": 1036120,
+   "readings_per_event": 6.0,
+   "variance_lost_by_means_pct": 5.1,
+   "max_tir_error_points": 0.003,
+   "excursions_seen_in_mean_pct": {
+    "below 70": 87.0,
+    "below 54": 87.0,
+    "above 180": 94.2,
+    "above 250": 94.8
+   },
+   "excursions_seen_in_min_max_pct": {
+    "below 70": 100.0,
+    "below 54": 100.0,
+    "above 180": 100.0,
+    "above 250": 100.0
+   },
+   "fast_changes_with_range_30_pct": 76.0
+  },
+  "60": {
+   "events": 519617,
+   "readings_per_event": 11.9,
+   "variance_lost_by_means_pct": 12.6,
+   "max_tir_error_points": 0.005,
+   "excursions_seen_in_mean_pct": {
+    "below 70": 54.8,
+    "below 54": 54.1,
+    "above 180": 74.6,
+    "above 250": 77.0
+   },
+   "excursions_seen_in_min_max_pct": {
+    "below 70": 100.0,
+    "below 54": 100.0,
+    "above 180": 100.0,
+    "above 250": 100.0
+   },
+   "fast_changes_with_range_30_pct": 93.6
+  }
+ }
+}

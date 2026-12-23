@@ -1,0 +1,20 @@
+# Same analytics failure on the benchmark (run A) and on the registry. Collected read-only.
+# Both: DHIS2 2.44-SNAPSHOT, revision fc846bf, image dhis2/core-dev@sha256:3fc0cd4364be..., PostgreSQL 16.9
+
+== Benchmark run A, database container log, 100 participants
+2026-12-23 08:01:29.309 UTC [112] ERROR:  column "yearly" does not exist at character 70
+2026-12-23 08:01:29.309 UTC [112] STATEMENT:  create unlogged table "analytics_event_w3lsfzh3udq_2024_temp" (check(yearly = '2024')) inherits ("analytics_event_w3lsfzh3udq_temp")
+
+== Benchmark run A, DHIS2 container log (UTC)
+2026-12-23T08:01:29.311355328Z ERROR org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] StatementCallback; bad SQL grammar [create unlogged table "analytics_event_w3lsfzh3udq_2024_temp" (check(yearly = '2024')) inherits ("analytics_event_w3lsfzh3udq_temp");]
+2026-12-23T08:01:29.314703137Z ERROR org.hisp.dhis.scheduling.RecordingJobProgress [pool-5-thread-3] [ANALYTICS_TABLE R896T6HitxH] Item failed after 0.018s: StatementCallback; bad SQL grammar [create unlogged table "analytics_event_w3lsfzh3udq_2024_temp" (check(yearly = '2024')) inherits ("analytics_event_w3lsfzh3udq_temp");]
+2026-12-23T08:01:29.315132432Z ERROR org.hisp.dhis.scheduling.RecordingJobProgress [pool-5-thread-3] [ANALYTICS_TABLE R896T6HitxH] failed after 0.021s: processing aborted: skipped stage, failing item caused abort. 0 successful and 1 failed items
+2026-12-23T08:01:29.325585935Z ERROR org.hisp.dhis.scheduling.DefaultJobSchedulerLoopService [pool-5-thread-3] Job failed: 'ANALYTICS_TABLE (1798012812707)'
+
+== Registry, database container log, 2026-10-30
+2026-10-30 10:20:30.948 UTC [2299672] ERROR:  column "yearly" does not exist at character 70
+2026-10-30 10:20:30.948 UTC [2299672] STATEMENT:  create unlogged table "analytics_event_w3lsfzh3udq_1991_temp" (check(yearly = '1991')) inherits ("analytics_event_w3lsfzh3udq_temp")
+
+== Rows in configuration_dataoutputperiodtype (the configured data output period types)
+benchmark: 0
+registry: 0

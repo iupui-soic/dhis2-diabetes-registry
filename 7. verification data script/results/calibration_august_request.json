@@ -1,0 +1,29 @@
+{
+ "variant": "august_request",
+ "dhis2_version": "2.44-SNAPSHOT",
+ "revision": "fc846bf",
+ "run_date": "2026-12-23",
+ "participants": 50,
+ "events": 172500,
+ "workers": 1,
+ "batch": 500,
+ "import_strategy": "CREATE",
+ "event_identifiers": "assigned by the server",
+ "report_mode": "server default",
+ "fields_per_event": 8.38,
+ "seconds": 170.0,
+ "events_per_s": 1014.9,
+ "batch_latency": {
+  "n": 350,
+  "p50_s": 0.4689,
+  "p95_s": 0.7127,
+  "max_s": 0.8487
+ },
+ "load_resources": {
+  "cpu_mean_pct": 21.1,
+  "cpu_p95_pct": 43.8,
+  "memory_peak_gib": 2.47,
+  "disk_written_gib": 0.95
+ },
+ "retried_responses": {}
+}

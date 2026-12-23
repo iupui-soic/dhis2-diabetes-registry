@@ -1,0 +1,138 @@
+{
+ "sleep": {
+  "UAB": {
+   "as_labelled": {
+    "participants": 750,
+    "mean_hour": 8.23,
+    "ci95": [
+     8.11,
+     8.33
+    ]
+   },
+   "converted_to_local": {
+    "participants": 750,
+    "mean_hour": 2.83,
+    "ci95": [
+     2.73,
+     2.94
+    ]
+   },
+   "sleep_at_night_pct_if_labels_are_local": 47.2,
+   "sleep_at_night_pct_if_labels_are_utc": 89.2
+  },
+  "UCSD": {
+   "as_labelled": {
+    "participants": 613,
+    "mean_hour": 10.26,
+    "ci95": [
+     10.16,
+     10.36
+    ]
+   },
+   "converted_to_local": {
+    "participants": 613,
+    "mean_hour": 2.91,
+    "ci95": [
+     2.81,
+     3.01
+    ]
+   },
+   "sleep_at_night_pct_if_labels_are_local": 23.2,
+   "sleep_at_night_pct_if_labels_are_utc": 92.4
+  },
+  "UW": {
+   "as_labelled": {
+    "participants": 746,
+    "mean_hour": 10.71,
+    "ci95": [
+     10.6,
+     10.82
+    ]
+   },
+   "converted_to_local": {
+    "participants": 746,
+    "mean_hour": 3.32,
+    "ci95": [
+     3.21,
+     3.42
+    ]
+   },
+   "sleep_at_night_pct_if_labels_are_local": 20.4,
+   "sleep_at_night_pct_if_labels_are_utc": 89.7
+  },
+  "pacific_minus_central_hours": {
+   "observed": 2.27,
+   "ci95": [
+    2.14,
+    2.41
+   ],
+   "expected_if_utc": 2,
+   "expected_if_local": 0
+  }
+ },
+ "temperature": {
+  "UAB": {
+   "as_labelled": {
+    "participants": 746,
+    "mean_hour": 22.42,
+    "ci95": [
+     22.18,
+     22.65
+    ]
+   },
+   "converted_to_local": {
+    "participants": 746,
+    "mean_hour": 16.98,
+    "ci95": [
+     16.74,
+     17.2
+    ]
+   }
+  },
+  "UCSD": {
+   "as_labelled": {
+    "participants": 644,
+    "mean_hour": 0.21,
+    "ci95": [
+     0.06,
+     0.35
+    ]
+   },
+   "converted_to_local": {
+    "participants": 644,
+    "mean_hour": 16.86,
+    "ci95": [
+     16.71,
+     17.01
+    ]
+   }
+  },
+  "UW": {
+   "as_labelled": {
+    "participants": 772,
+    "mean_hour": 0.53,
+    "ci95": [
+     0.33,
+     0.74
+    ]
+   },
+   "converted_to_local": {
+    "participants": 772,
+    "mean_hour": 17.23,
+    "ci95": [
+     17.02,
+     17.42
+    ]
+   }
+  },
+  "pacific_minus_central_hours": {
+   "observed": 1.95,
+   "ci95": [
+    1.69,
+    2.23
+   ],
+   "expected_if_utc": 2,
+   "expected_if_local": 0
+  }
+ }
+}

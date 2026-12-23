@@ -1,0 +1,151 @@
+{
+ "mode": "synthetic differential test",
+ "participants": 200,
+ "seed": 20261216,
+ "by_stage": {
+  "Wearable - Heart Rate": {
+   "events": 16433,
+   "compared": 213629,
+   "agree": 198817,
+   "empty_both": 14812,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Wearable - Respiratory Rate": {
+   "events": 16469,
+   "compared": 214097,
+   "agree": 198980,
+   "empty_both": 15117,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Wearable - SpO2": {
+   "events": 16467,
+   "compared": 214071,
+   "agree": 207081,
+   "empty_both": 6990,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Wearable - Stress": {
+   "events": 16373,
+   "compared": 98238,
+   "agree": 98238,
+   "empty_both": 0,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Wearable - Activity": {
+   "events": 30155,
+   "compared": 60310,
+   "agree": 60310,
+   "empty_both": 0,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Wearable - Calories": {
+   "events": 17972,
+   "compared": 35944,
+   "agree": 35944,
+   "empty_both": 0,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Wearable - Sleep": {
+   "events": 9182,
+   "compared": 27546,
+   "agree": 27546,
+   "empty_both": 0,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - pm1": {
+   "events": 5127,
+   "compared": 25635,
+   "agree": 25632,
+   "empty_both": 3,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - pm2.5": {
+   "events": 5127,
+   "compared": 25635,
+   "agree": 25632,
+   "empty_both": 3,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - pm4": {
+   "events": 5127,
+   "compared": 25635,
+   "agree": 25631,
+   "empty_both": 4,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - pm10": {
+   "events": 5127,
+   "compared": 25635,
+   "agree": 25632,
+   "empty_both": 3,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - hum": {
+   "events": 5127,
+   "compared": 46143,
+   "agree": 40445,
+   "empty_both": 5698,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - temp": {
+   "events": 5127,
+   "compared": 25635,
+   "agree": 25631,
+   "empty_both": 4,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - voc": {
+   "events": 5127,
+   "compared": 25635,
+   "agree": 25632,
+   "empty_both": 3,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - nox": {
+   "events": 4729,
+   "compared": 23645,
+   "agree": 23642,
+   "empty_both": 3,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  }
+ },
+ "total": {
+  "events": 163669,
+  "compared": 1087433,
+  "agree": 1044793,
+  "empty_both": 42640,
+  "mismatch": 0,
+  "only_ours": 0,
+  "only_theirs": 0
+ }
+}

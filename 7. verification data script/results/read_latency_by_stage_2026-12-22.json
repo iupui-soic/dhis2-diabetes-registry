@@ -1,0 +1,123 @@
+{
+ "run_date": "2026-12-22",
+ "script": "7. verification data script/read_latency_by_stage.py",
+ "dhis2_version": "2.44-SNAPSHOT",
+ "method": "read requests only, one client, sequential; 100 of 2280 participants drawn with seed 20261222; one request per participant and stage (page size 500, loader field list) in random order; count request per stage three times, median reported",
+ "per_stage": [
+  {
+   "stage": "Wearable - SpO2",
+   "events_in_stage": 73001,
+   "count_request_seconds": 3.36,
+   "participants_with_events": 70,
+   "participants_without_events": 30,
+   "full_pages": 0,
+   "events_returned_median": 45.5,
+   "median_ms": 22.8,
+   "q1_ms": 21.4,
+   "q3_ms": 24.3,
+   "p95_ms": 27.5,
+   "requests": 70,
+   "empty_response_median_ms": 12.9
+  },
+  {
+   "stage": "Wearable - Calories",
+   "events_in_stage": 325201,
+   "count_request_seconds": 3.46,
+   "participants_with_events": 83,
+   "participants_without_events": 17,
+   "full_pages": 0,
+   "events_returned_median": 159,
+   "median_ms": 27.0,
+   "q1_ms": 25.0,
+   "q3_ms": 29.0,
+   "p95_ms": 33.8,
+   "requests": 83,
+   "empty_response_median_ms": 12.9
+  },
+  {
+   "stage": "Wearable - Stress",
+   "events_in_stage": 479077,
+   "count_request_seconds": 4.25,
+   "participants_with_events": 83,
+   "participants_without_events": 17,
+   "full_pages": 0,
+   "events_returned_median": 246,
+   "median_ms": 39.9,
+   "q1_ms": 38.0,
+   "q3_ms": 41.9,
+   "p95_ms": 47.5,
+   "requests": 83,
+   "empty_response_median_ms": 12.7
+  },
+  {
+   "stage": "Wearable - Heart Rate",
+   "events_in_stage": 485951,
+   "count_request_seconds": 4.24,
+   "participants_with_events": 83,
+   "participants_without_events": 17,
+   "full_pages": 0,
+   "events_returned_median": 247,
+   "median_ms": 58.0,
+   "q1_ms": 54.0,
+   "q3_ms": 62.5,
+   "p95_ms": 67.2,
+   "requests": 83,
+   "empty_response_median_ms": 12.8
+  },
+  {
+   "stage": "CGM - Glucose",
+   "events_in_stage": 519712,
+   "count_request_seconds": 1.41,
+   "participants_with_events": 99,
+   "participants_without_events": 1,
+   "full_pages": 0,
+   "events_returned_median": 239,
+   "median_ms": 63.3,
+   "q1_ms": 60.8,
+   "q3_ms": 66.4,
+   "p95_ms": 70.3,
+   "requests": 99,
+   "empty_response_median_ms": 12.0
+  },
+  {
+   "stage": "Environment - Humidity",
+   "events_in_stage": 538179,
+   "count_request_seconds": 1.58,
+   "participants_with_events": 97,
+   "participants_without_events": 3,
+   "full_pages": 0,
+   "events_returned_median": 251,
+   "median_ms": 52.4,
+   "q1_ms": 49.0,
+   "q3_ms": 56.6,
+   "p95_ms": 65.5,
+   "requests": 97,
+   "empty_response_median_ms": 12.5
+  },
+  {
+   "stage": "Wearable - Activity",
+   "events_in_stage": 870911,
+   "count_request_seconds": 3.81,
+   "participants_with_events": 84,
+   "participants_without_events": 16,
+   "full_pages": 10,
+   "events_returned_median": 338.0,
+   "median_ms": 41.9,
+   "q1_ms": 38.8,
+   "q3_ms": 46.0,
+   "p95_ms": 57.0,
+   "requests": 84,
+   "empty_response_median_ms": 12.5
+  }
+ ],
+ "across_requests": {
+  "requests_with_events": 599,
+  "spearman_latency_vs_events_returned": 0.56,
+  "least_squares_intercept_ms": 22.0,
+  "least_squares_ms_per_event": 0.104
+ },
+ "across_stages": {
+  "spearman_median_latency_vs_events_in_stage": 0.679,
+  "spearman_count_seconds_vs_events_in_stage": -0.143
+ }
+}

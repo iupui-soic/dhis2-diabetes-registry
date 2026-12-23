@@ -1,0 +1,414 @@
+{
+ "dhis2_version": "2.44-SNAPSHOT",
+ "revision": "fc846bf",
+ "build_time": "2026-07-23T15:12:29.000",
+ "database": "PostgreSQL 16.9",
+ "java": "17.0.17",
+ "server_cpus": 6,
+ "server_memory": "Mem Total in JVM: 560 Free in JVM: 250 Max Limit: 3998",
+ "run_date": "2026-12-23",
+ "client": "on the server",
+ "hours_per_stream": 230,
+ "dense_stages": 15,
+ "batch": 200,
+ "metadata_import": {
+  "created": 511,
+  "updated": 0,
+  "deleted": 0,
+  "ignored": 0,
+  "total": 511
+ },
+ "min_free_gib": 20.0,
+ "disk_free_gib_at_start": 283.3,
+ "levels": [
+  {
+   "participants_total": 100,
+   "load": {
+    "participants": 100,
+    "events": 345000,
+    "workers": 1,
+    "seconds": 737.9,
+    "events_per_s": 467.5,
+    "batch_latency": {
+     "n": 1800,
+     "p50_s": 0.4106,
+     "p95_s": 0.6464,
+     "max_s": 0.7939
+    },
+    "stopped_for_disk": false
+   },
+   "load_resources": {
+    "cpu_mean_pct": 18.2,
+    "cpu_p95_pct": 21.7,
+    "memory_peak_gib": 3.21,
+    "disk_written_gib": 1.53
+   },
+   "events_total": 345000,
+   "disk_free_gib_after_load": 282.6,
+   "queries": {
+    "one_participant_glucose": {
+     "n": 30,
+     "p50_s": 0.0619,
+     "p95_s": 0.0787,
+     "max_s": 0.1915
+    },
+    "count_all_glucose_hours": {
+     "n": 5,
+     "p50_s": 0.1299,
+     "p95_s": 0.1992,
+     "max_s": 0.1992
+    },
+    "count_hours_below_70pct_tir": {
+     "n": 5,
+     "p50_s": 0.1611,
+     "p95_s": 0.1859,
+     "max_s": 0.1859
+    },
+    "cohort_scan_1_workers": {
+     "participants": 100,
+     "seconds": 5.9,
+     "requests_per_s": 17.0,
+     "n": 100,
+     "p50_s": 0.0576,
+     "p95_s": 0.0645,
+     "max_s": 0.1492
+    },
+    "cohort_scan_4_workers": {
+     "participants": 100,
+     "seconds": 1.79,
+     "requests_per_s": 55.9,
+     "n": 100,
+     "p50_s": 0.067,
+     "p95_s": 0.0962,
+     "max_s": 0.1942
+    },
+    "cohort_scan_8_workers": {
+     "participants": 100,
+     "seconds": 1.5,
+     "requests_per_s": 66.8,
+     "n": 100,
+     "p50_s": 0.1036,
+     "p95_s": 0.223,
+     "max_s": 0.3921
+    }
+   },
+   "analytics": {
+    "seconds": 80.3,
+    "ended": "completed",
+    "succeeded": false,
+    "last_success": "1970-01-01T00:00:00.000",
+    "runtime_reported": "",
+    "errors": [
+     {
+      "level": "ERROR",
+      "category": "ANALYTICS_TABLE",
+      "message": "processing aborted: skipped stage, failing item caused abort. 0 successful and 1 failed items",
+      "completed": true,
+      "id": "I9jD0xD3rP9",
+      "time": "2026-12-23T08:01:29.314",
+      "uid": "I9jD0xD3rP9"
+     }
+    ],
+    "messages": [
+     "2026-12-23T08:01:29.314 ERROR processing aborted: skipped stage, failing item caused abort. 0 successful and 1 failed items"
+    ]
+   },
+   "analytics_resources": {
+    "cpu_mean_pct": 18.1,
+    "cpu_p95_pct": 38.5,
+    "memory_peak_gib": 3.43,
+    "disk_written_gib": 0.88
+   },
+   "disk_free_gib_after_analytics": 282.1,
+   "retried_responses": {}
+  },
+  {
+   "participants_total": 500,
+   "load": {
+    "participants": 400,
+    "events": 1380000,
+    "workers": 1,
+    "seconds": 2860.3,
+    "events_per_s": 482.5,
+    "batch_latency": {
+     "n": 7200,
+     "p50_s": 0.3965,
+     "p95_s": 0.6202,
+     "max_s": 0.7655
+    },
+    "stopped_for_disk": false
+   },
+   "load_resources": {
+    "cpu_mean_pct": 17.2,
+    "cpu_p95_pct": 18.7,
+    "memory_peak_gib": 3.49,
+    "disk_written_gib": 6.89
+   },
+   "events_total": 1725000,
+   "disk_free_gib_after_load": 280.7,
+   "queries": {
+    "one_participant_glucose": {
+     "n": 30,
+     "p50_s": 0.0599,
+     "p95_s": 0.0657,
+     "max_s": 0.0791
+    },
+    "count_all_glucose_hours": {
+     "n": 5,
+     "p50_s": 0.4629,
+     "p95_s": 0.5063,
+     "max_s": 0.5063
+    },
+    "count_hours_below_70pct_tir": {
+     "n": 5,
+     "p50_s": 0.6167,
+     "p95_s": 0.6246,
+     "max_s": 0.6246
+    },
+    "cohort_scan_1_workers": {
+     "participants": 200,
+     "seconds": 11.53,
+     "requests_per_s": 17.3,
+     "n": 200,
+     "p50_s": 0.0561,
+     "p95_s": 0.0624,
+     "max_s": 0.1497
+    },
+    "cohort_scan_4_workers": {
+     "participants": 200,
+     "seconds": 3.38,
+     "requests_per_s": 59.2,
+     "n": 200,
+     "p50_s": 0.0636,
+     "p95_s": 0.0768,
+     "max_s": 0.1782
+    },
+    "cohort_scan_8_workers": {
+     "participants": 200,
+     "seconds": 2.39,
+     "requests_per_s": 83.7,
+     "n": 200,
+     "p50_s": 0.0857,
+     "p95_s": 0.1349,
+     "max_s": 0.2797
+    }
+   },
+   "analytics": {
+    "seconds": 391.0,
+    "ended": "completed",
+    "succeeded": false,
+    "last_success": "1970-01-01T00:00:00.000",
+    "runtime_reported": "",
+    "errors": [
+     {
+      "level": "ERROR",
+      "category": "ANALYTICS_TABLE",
+      "message": "processing aborted: skipped stage, failing item caused abort. 0 successful and 1 failed items",
+      "completed": true,
+      "id": "F1kM6hB8oO0",
+      "time": "2026-12-23T08:56:05.308",
+      "uid": "F1kM6hB8oO0"
+     }
+    ],
+    "messages": [
+     "2026-12-23T08:56:05.308 ERROR processing aborted: skipped stage, failing item caused abort. 0 successful and 1 failed items"
+    ]
+   },
+   "analytics_resources": {
+    "cpu_mean_pct": 19.0,
+    "cpu_p95_pct": 20.5,
+    "memory_peak_gib": 3.82,
+    "disk_written_gib": 4.84
+   },
+   "disk_free_gib_after_analytics": 278.8,
+   "retried_responses": {}
+  },
+  {
+   "participants_total": 1000,
+   "load": {
+    "participants": 500,
+    "events": 1725000,
+    "workers": 1,
+    "seconds": 3580.5,
+    "events_per_s": 481.8,
+    "batch_latency": {
+     "n": 9000,
+     "p50_s": 0.4013,
+     "p95_s": 0.6219,
+     "max_s": 0.7874
+    },
+    "stopped_for_disk": false
+   },
+   "load_resources": {
+    "cpu_mean_pct": 17.1,
+    "cpu_p95_pct": 18.5,
+    "memory_peak_gib": 3.68,
+    "disk_written_gib": 14.33
+   },
+   "events_total": 3450000,
+   "disk_free_gib_after_load": 277.0,
+   "queries": {
+    "one_participant_glucose": {
+     "n": 30,
+     "p50_s": 0.054,
+     "p95_s": 0.0629,
+     "max_s": 0.0648
+    },
+    "count_all_glucose_hours": {
+     "n": 5,
+     "p50_s": 0.8678,
+     "p95_s": 0.8959,
+     "max_s": 0.8959
+    },
+    "count_hours_below_70pct_tir": {
+     "n": 5,
+     "p50_s": 1.146,
+     "p95_s": 1.15,
+     "max_s": 1.15
+    },
+    "cohort_scan_1_workers": {
+     "participants": 200,
+     "seconds": 11.41,
+     "requests_per_s": 17.5,
+     "n": 200,
+     "p50_s": 0.0563,
+     "p95_s": 0.0619,
+     "max_s": 0.1565
+    },
+    "cohort_scan_4_workers": {
+     "participants": 200,
+     "seconds": 3.22,
+     "requests_per_s": 62.0,
+     "n": 200,
+     "p50_s": 0.0604,
+     "p95_s": 0.0759,
+     "max_s": 0.1817
+    },
+    "cohort_scan_8_workers": {
+     "participants": 200,
+     "seconds": 2.32,
+     "requests_per_s": 86.1,
+     "n": 200,
+     "p50_s": 0.086,
+     "p95_s": 0.1317,
+     "max_s": 0.3128
+    }
+   },
+   "analytics": {
+    "seconds": 621.6,
+    "ended": "completed",
+    "succeeded": false,
+    "last_success": "1970-01-01T00:00:00.000",
+    "runtime_reported": "",
+    "errors": [],
+    "messages": [
+     "2026-12-23T09:56:32.801 LOOP [0/1] analytics_te_event_ogtpigthkbf_2024_temp"
+    ]
+   },
+   "analytics_resources": {
+    "cpu_mean_pct": 17.2,
+    "cpu_p95_pct": 18.5,
+    "memory_peak_gib": 3.5,
+    "disk_written_gib": 3.85
+   },
+   "disk_free_gib_after_analytics": 273.9,
+   "retried_responses": {}
+  },
+  {
+   "participants_total": 2280,
+   "load": {
+    "participants": 1280,
+    "events": 4416000,
+    "workers": 1,
+    "seconds": 9182.2,
+    "events_per_s": 480.9,
+    "batch_latency": {
+     "n": 23040,
+     "p50_s": 0.4024,
+     "p95_s": 0.622,
+     "max_s": 0.7562
+    },
+    "stopped_for_disk": false
+   },
+   "load_resources": {
+    "cpu_mean_pct": 17.7,
+    "cpu_p95_pct": 18.8,
+    "memory_peak_gib": 3.83,
+    "disk_written_gib": 60.33
+   },
+   "events_total": 7866000,
+   "disk_free_gib_after_load": 270.2,
+   "queries": {
+    "one_participant_glucose": {
+     "n": 30,
+     "p50_s": 0.0573,
+     "p95_s": 0.0669,
+     "max_s": 0.1588
+    },
+    "count_all_glucose_hours": {
+     "n": 5,
+     "p50_s": 1.1461,
+     "p95_s": 2.508,
+     "max_s": 2.508
+    },
+    "count_hours_below_70pct_tir": {
+     "n": 5,
+     "p50_s": 1.8265,
+     "p95_s": 1.8694,
+     "max_s": 1.8694
+    },
+    "cohort_scan_1_workers": {
+     "participants": 200,
+     "seconds": 11.67,
+     "requests_per_s": 17.1,
+     "n": 200,
+     "p50_s": 0.0567,
+     "p95_s": 0.0657,
+     "max_s": 0.1579
+    },
+    "cohort_scan_4_workers": {
+     "participants": 200,
+     "seconds": 3.33,
+     "requests_per_s": 60.1,
+     "n": 200,
+     "p50_s": 0.0631,
+     "p95_s": 0.0754,
+     "max_s": 0.1825
+    },
+    "cohort_scan_8_workers": {
+     "participants": 200,
+     "seconds": 2.38,
+     "requests_per_s": 84.1,
+     "n": 200,
+     "p50_s": 0.0876,
+     "p95_s": 0.1375,
+     "max_s": 0.2903
+    }
+   },
+   "analytics": {
+    "seconds": 621.4,
+    "ended": "completed",
+    "succeeded": false,
+    "last_success": "1970-01-01T00:00:00.000",
+    "runtime_reported": "",
+    "errors": [],
+    "messages": [
+     "2026-12-23T12:40:37.305 LOOP [0/1] analytics_te_event_ogtpigthkbf_2024_temp"
+    ]
+   },
+   "analytics_resources": {
+    "cpu_mean_pct": 17.2,
+    "cpu_p95_pct": 18.4,
+    "memory_peak_gib": 3.48,
+    "disk_written_gib": 5.86
+   },
+   "disk_free_gib_after_analytics": 264.3,
+   "retried_responses": {}
+  }
+ ],
+ "machine": {
+  "cpus": 6,
+  "memory_gib": 15.6,
+  "swap_gib": 0.0
+ }
+}

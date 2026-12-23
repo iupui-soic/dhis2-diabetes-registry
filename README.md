@@ -123,6 +123,12 @@ python3 "6. retinal imaging and OCTA/retinal_step2_import_full.py" --all
 # Rebuild any preview the import could not make (needs pylibjpeg-openjpeg
 # for the Topcon infrared JPEG 2000 files). Leaves the YBR colour fix alone.
 python3 "6. retinal imaging and OCTA/retinal_backfill_heidelberg_ybr.py" --missing-only
+# One-off repair, December 2026: the first retinal import dated every
+# photography and OCTA event with the day it ran. The loader was corrected
+# in the audit, the events already stored were not. This sets their event
+# date to the study visit date and changes nothing else: the old date is
+# saved first and every event is read back. Dry run first.
+python3 "6. retinal imaging and OCTA/retinal_event_date_repair.py" --dry-run
 
 # 7. Verify. Writes stratified_sample_checkpoint.json (per-group counts) and
 #    stratified_sample_mismatches.json (every mismatch with its stage,
@@ -147,6 +153,49 @@ python3 readings_per_hour.py
 #     worked count of glucose hours below 70% time in range by site.
 python3 flags_and_wear_summary.py
 cd ..
+
+# 7e. Second implementation of the wearable and environmental aggregation.
+#     It shares no parsing or aggregation code with the importers. --synthetic runs both on
+#     generated exports; without it, it recomputes the stored values of a
+#     random sample of participants from the raw files (read-only).
+python3 "7. verification data script/independent_hourly_crosscheck.py" --synthetic 200
+python3 "7. verification data script/independent_hourly_crosscheck.py" --participants 200
+#     Plants eight errors in a throwaway copy of the importers, one at a
+#     time, and reports whether the synthetic test detects each.
+bash "7. verification data script/planted_error_check.sh" . "7. verification data script/independent_hourly_crosscheck.py"
+
+# 7f. What 15, 30 and 60 minute glucose events keep and lose, from the raw
+#     readings. make_open_cgm.py fetches open example data for the same run.
+python3 "7. verification data script/resolution_sensitivity.py"
+
+# 7g. Check that the source timestamps are UTC, from the daily rhythm of
+#     sleep and indoor temperature at sites two hours apart.
+python3 "7. verification data script/diurnal_check.py"
+
+# 7h. Read latency against the volume already in the registry (read-only):
+#     one participant's events per stage, and the count of each stage.
+python3 "7. verification data script/read_latency_by_stage.py"
+
+# 7i. Loading benchmark at several volumes. It WRITES synthetic participants,
+#     so it runs against a second, empty DHIS2 instance, never the registry,
+#     and refuses any instance that already holds a tracked entity.
+#     run_on_server.sh starts that instance on any machine with Docker (own
+#     compose project, volumes and port) and runs scaling_benchmark.py against
+#     it. dhis.conf and registry_java.yml carry the registry's own settings:
+#     cd "7. verification data script/benchmark_instance"
+#     ./run_on_server.sh preflight
+#     export BENCH_COMPOSE_EXTRA="$PWD/registry_java.yml"
+#     ./run_on_server.sh up <dhis2-image> <db-image> && ./run_on_server.sh run <label>
+#     ./run_on_server.sh down
+#     calibration.py repeats a short load on an empty instance with the request
+#     of the first loader (500 events per batch, create only, no client
+#     identifiers), to compare it with the request the loaders send today.
+
+# 8. Mapping dictionary: one row per stage field with its source variable,
+#    built from the exported program metadata and the AI-READI documentation.
+#    source_variables_without_field.py lists the source variables left out.
+python3 metadata/build_mapping_dictionary.py . <ai-readi-docs> mapping_dictionary.xlsx
+python3 metadata/source_variables_without_field.py mapping_dictionary.xlsx
 ```
 
 ## Recreating the program on another instance
@@ -324,6 +373,56 @@ The proportional allocation gives the small stages very few draws. Pass
 2,280 participants (gradable photography and at least seven CGM days) in
 184 s through the web interface; the result is in the same JSON file.
 
+### Exhaustive run (30 October 2026) and event dates (22 December 2026)
+
+The sampled run above was followed on 30 October 2026 by an exhaustive one:
+every participant, every event and every stored field of the 20 non-core
+stages, 64,850,380 values with no discrepancy after four repairs. The counts
+are in `7. verification data script/results/stratified_verification_2026-10-30.json`.
+
+That comparison covered the stored data elements only. For the four
+per-record stages it now also compares the event date with the source date
+(study visit for images and electrocardiograms, condition start for
+diagnoses). The first run with this check, on 22 December 2026, found all
+118,480 photography and OCTA events dated 17 to 19 August 2026, the days of
+their import, and all 14,632 electrocardiogram and diagnosis events correct.
+`retinal_event_date_repair.py` set the visit date on each of them, and the
+re-run agreed on all 1,395,546 values and all 133,112 event dates. Before and
+after counts are in `results/per_record_event_dates_2026-12-22.json`, the
+repair summary in `results/retinal_event_date_repair_2026-12-22.json`. The
+verification still does not compare an event's organisation unit or status.
+
+The other files added to `results/` in December 2026 are the second
+implementation of the wearable and environmental aggregation (synthetic test,
+planted errors, and the stored values of 200 participants), the comparison of
+15, 30 and 60 minute glucose events, the check of the UTC time base, read
+latency by stage, and the list of source variables without a stage field.
+
+The loading benchmark (step 7i) ran on 23 December 2026 on a second virtual
+machine of the registry's size (`results/scaling_benchmark_machine.txt`); the
+registry was only read.
+
+- `scaling_benchmark_registry_build*`: the registry's build (2.44-SNAPSHOT,
+  revision fc846bf) at 100, 500, 1,000 and 2,280 synthetic participants.
+  Read `analytics_run_A_true_outcomes.txt` before using its analytics
+  entries: at 1,000 and 2,280 participants the JSON is wrong, because the
+  check then in use stopped watching when DHIS2 marked the task completed
+  early. `scaling_benchmark.py` has been corrected since.
+- `scaling_benchmark_registry_build_period_types*` and
+  `period_types_after_workaround.json`: the same build at 100 participants
+  after the data output period types were saved through
+  `POST /api/configuration/dataOutputPeriodTypes`.
+- `scaling_benchmark_stable_2.43.3*`: release 2.43.3 at 100 and 500
+  participants.
+- `calibration_august_request*.json`: the two calibration loads.
+- `original_load_timing.txt`: how fast the registry itself was loaded in
+  August 2026, from the creation times of its events.
+- `analytics_failure_*.txt`: the database error behind the failed analytics
+  run. On a database created blank this build has no data output period
+  types, so the event analytics table gets no `yearly` column and its yearly
+  partitions cannot be created. DHIS2 corrected this in release 2.43.3
+  (dhis2-core pull request 26362).
+
 ## Known limitations
 
 - **Demographic matching is ambiguous.** The six attributes
@@ -333,8 +432,8 @@ The proportional allocation gives the small stages very few draws. Pass
   not need it.
 - **Steps Reading Count counts segments per hour touched**, so it does not sum
   to a participant's segment total. The step sum itself is prorated correctly.
-- **Retinal OCTA and ECG are verified by event count only.** Their
-  source-to-field mappings have not been traced field by field.
+- **Verification compares stored values and, for per-record stages, event
+  dates.** It does not compare an event's organisation unit or status.
 - **The 82,302-value core registry result is from an earlier phase.** The
   verification script reports it separately and never folds it into a measured
   match rate.

@@ -1,0 +1,357 @@
+# lines of the test server's log that mention analytics tables, and errors with their context
+53:WARN  org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor [main] DB: column "capturecoordinates" of relation "program" already exists, skipping (SQL State: 42701 - Error Code: 0)
+54-INFO  org.hisp.dhis.db.migration.v33.V2_33_5__Update_job_parameters_with_system_setting_values [main] Following values were found in SystemSettings: dataValuePageSize: 0
+55-INFO  org.hisp.dhis.db.migration.v35.V2_35_2__Update_data_sync_job_parameters_with_system_setting_value [main] Value found in SystemSettings: dataValuePageSize: 0
+56-INFO  org.hisp.dhis.db.migration.v36.V2_36_4__Remove_duplicate_mappings_from_categoryoption_to_usergroups [main] No duplicate mappings for categoryoption to usergroups. Skipping duplicate cleanup migration
+57-INFO  org.hisp.dhis.db.migration.v36.V2_36_6__Remove_duplicate_mappings_from_programstage_to_usergroups [main] No duplicate mappings for programstage to usergroups. Skipping duplicate cleanup migration
+58:WARN  org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor [main] DB: relation "in_programinstance_programid" already exists, skipping (SQL State: 42P07 - Error Code: 0)
+59-INFO  org.hisp.dhis.db.migration.v38.V2_38_35__Migrate_user_to_userinfo [main] Executing user/usercredentials migration query: [UPDATE userinfo set username = uc.username, password = uc.password, secret = uc.secret, twofa = uc.twofa, externalauth = uc.externalauth, openid = uc.openid, ldapid = uc.ldapid, passwordlastupdated = uc.passwordlastupdated, lastlogin = uc.lastlogin, restoretoken = uc.restoretoken, restoreexpiry = uc.restoreexpiry, selfregistered = uc.selfregistered, invitation = uc.invitation, disabled = uc.disabled, uuid = uc.uuid, idtoken = uc.idtoken, accountexpiry = uc.accountexpiry FROM (SELECT * FROM users) AS uc WHERE userinfo.userinfoid = uc.userid]
+60-INFO  org.hisp.dhis.db.migration.v38.V2_38_37__Add_entityquerycriteria_column_to_trackedentityinstancefilter [main] Adding entityquerycriteria column to trackedentityinstancefilter with query: alter table trackedentityinstancefilter add column if not exists entityquerycriteria jsonb default '{}'::jsonb
+61-INFO  org.hisp.dhis.db.migration.v38.V2_38_37__Add_entityquerycriteria_column_to_trackedentityinstancefilter [main] Fetching existing  entries for trackedentityinstancefilterid,followup,enrollmentstatus and enrollmentcreatedperiod with query: select trackedentityinstancefilterid,enrollmentstatus,followup,enrollmentcreatedperiod from trackedentityinstancefilter;
+62-INFO  org.hisp.dhis.db.migration.v38.V2_38_37__Add_entityquerycriteria_column_to_trackedentityinstancefilter [main] TrackedEntityInstanceFilters updated entityquerycriteria for 0 rows
+63-INFO  org.hisp.dhis.db.migration.v38.V2_38_37__Add_entityquerycriteria_column_to_trackedentityinstancefilter [main] Removing columns enrollmentstatus,followup and enrollmentcreatedperiod from trackedentityinstancefilter with query: alter table trackedentityinstancefilter drop column if exists followup, drop column if exists enrollmentcreatedperiod, drop column if exists enrollmentstatus
+64-INFO  org.hisp.dhis.db.migration.v42.V2_42_21__Add_new_column_into_visualization_and_migrate_relative_periods [main] Step 1: Add new column 'relativeperiods' into required tables.
+65-INFO  org.hisp.dhis.db.migration.v42.V2_42_21__Add_new_column_into_visualization_and_migrate_relative_periods [main] Step 2: Migrate the relative periods into the new column 'relativeperiods'.
+66-INFO  org.hisp.dhis.db.migration.v44.V2_44_11__Convert_usersetting_binary_to_string [main] User settings migration complete: 0 converted, 0 already String, 0 failed
+67-INFO  org.hisp.dhis.cache.SimpleCacheBuilder [main] Simple Local Cache instance created for region:'periodCache'
+68-WARN  org.hibernate.boot.internal.InFlightMetadataCollectorImpl [main] HHH000069: Duplicate generator name 
+69-WARN  org.hibernate.boot.internal.InFlightMetadataCollectorImpl [main] HHH000069: Duplicate generator name 
+70-WARN  org.hibernate.boot.internal.InFlightMetadataCollectorImpl [main] HHH000069: Duplicate generator name 
+--
+733:ERROR org.hisp.dhis.webapi.controller.CrudControllerAdvice [http-nio-8080-exec-3] java.lang.IllegalArgumentException
+734-java.lang.IllegalArgumentException: No enum constant org.hisp.dhis.scheduling.JobType.TYPES
+735-	at java.base/java.lang.Enum.valueOf(Unknown Source)
+736-	at org.hisp.dhis.scheduling.JobType.valueOf(JobType.java:74)
+737-	at org.hisp.dhis.webapi.controller.scheduling.SchedulingController.getCompletedProgress(SchedulingController.java:112)
+738-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+739-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+740-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+741-	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+742-	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+743-	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+744-	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+745-	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+--
+928:INFO  org.hisp.dhis.audit.AbstractAuditConsumer [org.springframework.jms.JmsListenerEndpointContainer#2-1] {"auditType":"CREATE","auditScope":"METADATA","createdAt":"2026-12-23T13:04:08.410081849","createdBy":"admin","klass":"org.hisp.dhis.scheduling.JobConfiguration","uid":"OSmsdPg6Ct0","attributes":{"uid":"OSmsdPg6Ct0","attributeValues":"{}"},"data":{"executedBy":"M5zQapPyTZI","uid":"OSmsdPg6Ct0","lastUpdated":"2026-12-23T13:04:08.400","lastUpdatedBy":"M5zQapPyTZI","schedulingType":"ONCE_ASAP","jobStatus":"NOT_STARTED","created":"2026-12-23T13:04:08.399","lastExecutedStatus":"NOT_STARTED","name":"ANALYTICS_TABLE (1798031048398)","jobParameters":{"skipTableTypes":[],"skipPrograms":[],"skipResourceTables":false,"skipOutliers":false},"jobType":"ANALYTICS_TABLE","enabled":true}}
+929:INFO  org.hisp.dhis.audit.AbstractAuditConsumer [org.springframework.jms.JmsListenerEndpointContainer#2-1] {"auditType":"UPDATE","auditScope":"METADATA","createdAt":"2026-12-23T13:04:08.416954193","createdBy":"admin","klass":"org.hisp.dhis.scheduling.JobConfiguration","uid":"OSmsdPg6Ct0","attributes":{"uid":"OSmsdPg6Ct0","attributeValues":"{}"},"data":{"executedBy":"M5zQapPyTZI","uid":"OSmsdPg6Ct0","lastUpdated":"2026-12-23T13:04:08.400","lastUpdatedBy":"M5zQapPyTZI","schedulingType":"ONCE_ASAP","jobStatus":"NOT_STARTED","created":"2026-12-23T13:04:08.399","lastExecutedStatus":"NOT_STARTED","name":"ANALYTICS_TABLE (1798031048398)","jobParameters":{"skipTableTypes":[],"skipPrograms":[],"skipResourceTables":false,"skipOutliers":false},"jobType":"ANALYTICS_TABLE","enabled":true}}
+930:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableGenerator [pool-5-thread-1] Found analytics table types: [OWNERSHIP, VALIDATION_RESULT, COMPLETENESS, TRACKED_ENTITY_INSTANCE_ENROLLMENTS, EVENT, ENROLLMENT, ORG_UNIT_TARGET, TRACKED_ENTITY_INSTANCE_EVENTS, DATA_VALUE, TRACKED_ENTITY_INSTANCE, COMPLETENESS_TARGET]
+931:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableGenerator [pool-5-thread-1] Analytics table update params: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}
+932:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableGenerator [pool-5-thread-1] Last successful analytics table update: 1970-01-01T00:00:00
+933:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableGenerator [pool-5-thread-1] Analytics database: false
+934:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableGenerator [pool-5-thread-1] Skipping table types: []
+935:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Analytics table update process
+936-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Drop SQL views
+937-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+938-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Generating resource tables
+939-INFO  org.hisp.dhis.resourcetable.jdbc.JdbcResourceTableStore [pool-5-thread-1] Generating resource table: 'analytics_rs_orgunitstructure'
+940-INFO  org.hisp.dhis.resourcetable.jdbc.JdbcResourceTableStore [pool-5-thread-1] Resource table update done: 'analytics_rs_orgunitstructure' '00:00:00.063'
+941-INFO  org.hisp.dhis.resourcetable.jdbc.JdbcResourceTableStore [pool-5-thread-1] Generating resource table: 'analytics_rs_datasetorganisationunitcategory'
+942-INFO  org.hisp.dhis.resourcetable.jdbc.JdbcResourceTableStore [pool-5-thread-1] Resource table update done: 'analytics_rs_datasetorganisationunitcategory' '00:00:00.009'
+943-INFO  org.hisp.dhis.resourcetable.jdbc.JdbcResourceTableStore [pool-5-thread-1] Generating resource table: 'analytics_rs_categoryoptioncomboname'
+944-INFO  org.hisp.dhis.resourcetable.jdbc.JdbcResourceTableStore [pool-5-thread-1] Resource table update done: 'analytics_rs_categoryoptioncomboname' '00:00:00.012'
+945-INFO  org.hisp.dhis.resourcetable.jdbc.JdbcResourceTableStore [pool-5-thread-1] Generating resource table: 'analytics_rs_dataelementgroupsetstructure'
+946-INFO  org.hisp.dhis.resourcetable.jdbc.JdbcResourceTableStore [pool-5-thread-1] Resource table update done: 'analytics_rs_dataelementgroupsetstructure' '00:00:00.013'
+947-INFO  org.hisp.dhis.resourcetable.jdbc.JdbcResourceTableStore [pool-5-thread-1] Generating resource table: 'analytics_rs_indicatorgroupsetstructure'
+--
+968:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analytics table update parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}
+969:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Starting update of type: TRACKED_ENTITY_INSTANCE, table name: 'analytics_te', parallel jobs: 5: 00:00:00.000
+970:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validating analytics table: TRACKED_ENTITY_INSTANCE
+971:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validated analytics tables with outcome: true
+972:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update start: analytics_te, earliest: null, parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}: 00:00:00.046
+973-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Performing pre-create table work
+974:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Performed pre-create table work: 'TRACKED_ENTITY_INSTANCE': 00:00:00.047
+975-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Dropping staging tables: 'TRACKED_ENTITY_INSTANCE'
+976-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+977:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Dropped staging tables: 00:00:00.047
+978:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating analytics tables: 'TRACKED_ENTITY_INSTANCE'
+979:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Creating table: 'analytics_te_ogtpigthkbf_temp', columns: '40'
+980-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+981:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created analytics tables: 00:00:00.051
+982:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Populating 1 analytics tables: 'TRACKED_ENTITY_INSTANCE'
+983:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populate table task number: 1
+984:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Populating table: 'analytics_te_ogtpigthkbf_temp' in: 0.005805 sec.
+985-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+986:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populated analytics tables: 00:00:00.058
+987:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Invoking analytics table hooks: 'TRACKED_ENTITY_INSTANCE'
+988:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Invoked analytics table hooks: 00:00:00.060
+989:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Applied aggregation levels: 00:00:00.063
+990-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating 39 indexes: 'TRACKED_ENTITY_INSTANCE'
+991:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created indexes: 00:00:00.081
+992:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Analyzing analytics tables: 'TRACKED_ENTITY_INSTANCE'
+993:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analyzed tables: 00:00:00.085
+994-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Drop SQL views
+995-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+996:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Swapping analytics tables: 'TRACKED_ENTITY_INSTANCE'
+997:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Swapping table: 'analytics_te_ogtpigthkbf'
+998:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Master table exists: 'false', skip master table: 'false'
+999-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1000-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Create SQL views
+1001-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1002:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update done: 'analytics_te': 00:00:00.095
+1003:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analytics table update parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}
+1004:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Starting update of type: TRACKED_ENTITY_INSTANCE_EVENTS, table name: 'analytics_te_event', parallel jobs: 5: 00:00:00.000
+1005:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validating analytics table: TRACKED_ENTITY_INSTANCE_EVENTS
+1006:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validated analytics tables with outcome: true
+1007:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update start: analytics_te_event, earliest: null, parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}: 00:00:00.539
+1008:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Performed pre-create table work: 'TRACKED_ENTITY_INSTANCE_EVENTS': 00:00:00.540
+1009-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Performing pre-create table work
+1010-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Dropping staging tables: 'TRACKED_ENTITY_INSTANCE_EVENTS'
+1011:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Dropped staging tables: 00:00:00.540
+1012-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1013:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating analytics tables: 'TRACKED_ENTITY_INSTANCE_EVENTS'
+1014:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Creating table: 'analytics_te_event_ogtpigthkbf_temp', columns: '21'
+1015:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Creating table: 'analytics_te_event_ogtpigthkbf_2024_temp', columns: '0'
+1016-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1017:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created analytics tables: 00:00:00.546
+1018:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Populating 1 analytics tables: 'TRACKED_ENTITY_INSTANCE_EVENTS'
+1019:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populate table task number: 1
+1020:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Populating table: 'analytics_te_event_ogtpigthkbf_2024_temp' in: 58.306119 sec.
+1021-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1022:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populated analytics tables: 00:00:58.855
+1023:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Invoking analytics table hooks: 'TRACKED_ENTITY_INSTANCE_EVENTS'
+1024:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Invoked analytics table hooks: 00:00:58.856
+1025:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Applied aggregation levels: 00:00:58.857
+1026-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating 24 indexes: 'TRACKED_ENTITY_INSTANCE_EVENTS'
+1027:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created indexes: 00:01:00.853
+1028:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Analyzing analytics tables: 'TRACKED_ENTITY_INSTANCE_EVENTS'
+1029:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analyzed tables: 00:01:01.191
+1030-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Drop SQL views
+1031-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1032:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Swapping analytics tables: 'TRACKED_ENTITY_INSTANCE_EVENTS'
+1033:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Swapping table: 'analytics_te_event_ogtpigthkbf'
+1034:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Master table exists: 'false', skip master table: 'false'
+1035-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1036-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Create SQL views
+1037:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update done: 'analytics_te_event': 00:01:01.197
+1038-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1039:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analytics table update parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}
+1040:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Starting update of type: TRACKED_ENTITY_INSTANCE_ENROLLMENTS, table name: 'analytics_te_enrollment', parallel jobs: 5: 00:00:00.000
+1041:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validating analytics table: TRACKED_ENTITY_INSTANCE_ENROLLMENTS
+1042:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validated analytics tables with outcome: true
+1043:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update start: analytics_te_enrollment, earliest: null, parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}: 00:00:00.004
+1044-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Performing pre-create table work
+1045:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Performed pre-create table work: 'TRACKED_ENTITY_INSTANCE_ENROLLMENTS': 00:00:00.004
+1046-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Dropping staging tables: 'TRACKED_ENTITY_INSTANCE_ENROLLMENTS'
+1047-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1048:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Dropped staging tables: 00:00:00.005
+1049:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating analytics tables: 'TRACKED_ENTITY_INSTANCE_ENROLLMENTS'
+1050:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Creating table: 'analytics_te_enrollment_ogtpigthkbf_temp', columns: '17'
+1051:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created analytics tables: 00:00:00.008
+1052-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1053:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populate table task number: 1
+1054:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Populating 1 analytics tables: 'TRACKED_ENTITY_INSTANCE_ENROLLMENTS'
+1055:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Populating table: 'analytics_te_enrollment_ogtpigthkbf_temp' in: 0.001956 sec.
+1056:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populated analytics tables: 00:00:00.011
+1057-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1058:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Invoking analytics table hooks: 'TRACKED_ENTITY_INSTANCE_ENROLLMENTS'
+1059:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Invoked analytics table hooks: 00:00:00.012
+1060:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Applied aggregation levels: 00:00:00.013
+1061-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating 20 indexes: 'TRACKED_ENTITY_INSTANCE_ENROLLMENTS'
+1062:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created indexes: 00:00:00.022
+1063:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Analyzing analytics tables: 'TRACKED_ENTITY_INSTANCE_ENROLLMENTS'
+1064:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analyzed tables: 00:00:00.024
+1065-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Drop SQL views
+1066-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1067:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Swapping analytics tables: 'TRACKED_ENTITY_INSTANCE_ENROLLMENTS'
+1068:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Swapping table: 'analytics_te_enrollment_ogtpigthkbf'
+1069:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Master table exists: 'false', skip master table: 'false'
+1070-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1071-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Create SQL views
+1072-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1073:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update done: 'analytics_te_enrollment': 00:00:00.028
+1074:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analytics table update parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}
+1075:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Starting update of type: DATA_VALUE, table name: 'analytics', parallel jobs: 5: 00:00:00.000
+1076:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validating analytics table: DATA_VALUE
+1077:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validated analytics tables with outcome: false
+1078:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analytics table update parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}
+1079:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Starting update of type: COMPLETENESS, table name: 'analytics_completeness', parallel jobs: 5: 00:00:00.000
+1080:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validating analytics table: COMPLETENESS
+1081:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validated analytics tables with outcome: false
+1082:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analytics table update parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}
+1083:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Starting update of type: COMPLETENESS_TARGET, table name: 'analytics_completenesstarget', parallel jobs: 5: 00:00:00.000
+1084:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validating analytics table: COMPLETENESS_TARGET
+1085:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validated analytics tables with outcome: true
+1086:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update start: analytics_completenesstarget, earliest: null, parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}: 00:00:00.004
+1087-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Performing pre-create table work
+1088:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Performed pre-create table work: 'COMPLETENESS_TARGET': 00:00:00.005
+1089-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Dropping staging tables: 'COMPLETENESS_TARGET'
+1090-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1091:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Dropped staging tables: 00:00:00.005
+1092:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Creating table: 'analytics_completenesstarget_temp', columns: '9'
+1093:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating analytics tables: 'COMPLETENESS_TARGET'
+1094-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1095:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created analytics tables: 00:00:00.007
+1096:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populate table task number: 1
+1097:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Populating 1 analytics tables: 'COMPLETENESS_TARGET'
+1098:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Populating table: 'analytics_completenesstarget_temp' in: 0.001042 sec.
+1099:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populated analytics tables: 00:00:00.009
+1100-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1101:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Invoking analytics table hooks: 'COMPLETENESS_TARGET'
+1102:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Invoked analytics table hooks: 00:00:00.010
+1103:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Applied aggregation levels: 00:00:00.010
+1104-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating 8 indexes: 'COMPLETENESS_TARGET'
+1105:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created indexes: 00:00:00.015
+1106:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Analyzing analytics tables: 'COMPLETENESS_TARGET'
+1107:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analyzed tables: 00:00:00.017
+1108-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Drop SQL views
+1109-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1110:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Swapping analytics tables: 'COMPLETENESS_TARGET'
+1111:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Swapping table: 'analytics_completenesstarget'
+1112:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Master table exists: 'false', skip master table: 'false'
+1113-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1114-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Create SQL views
+1115-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1116:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update done: 'analytics_completenesstarget': 00:00:00.020
+1117:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analytics table update parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}
+1118:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Starting update of type: ORG_UNIT_TARGET, table name: 'analytics_orgunittarget', parallel jobs: 5: 00:00:00.000
+1119:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validating analytics table: ORG_UNIT_TARGET
+1120:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validated analytics tables with outcome: true
+1121:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update start: analytics_orgunittarget, earliest: null, parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}: 00:00:00.000
+1122-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Performing pre-create table work
+1123:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Performed pre-create table work: 'ORG_UNIT_TARGET': 00:00:00.000
+1124-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Dropping staging tables: 'ORG_UNIT_TARGET'
+1125-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1126:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Dropped staging tables: 00:00:00.001
+1127:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating analytics tables: 'ORG_UNIT_TARGET'
+1128:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Creating table: 'analytics_orgunittarget_temp', columns: '4'
+1129-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1130:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created analytics tables: 00:00:00.003
+1131:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populate table task number: 1
+1132:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Populating 1 analytics tables: 'ORG_UNIT_TARGET'
+1133:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Populating table: 'analytics_orgunittarget_temp' in: 0.001091 sec.
+1134-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1135:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populated analytics tables: 00:00:00.005
+1136:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Invoking analytics table hooks: 'ORG_UNIT_TARGET'
+1137:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Invoked analytics table hooks: 00:00:00.006
+1138:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Applied aggregation levels: 00:00:00.007
+1139-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating 3 indexes: 'ORG_UNIT_TARGET'
+1140:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created indexes: 00:00:00.010
+1141:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Analyzing analytics tables: 'ORG_UNIT_TARGET'
+1142:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analyzed tables: 00:00:00.011
+1143-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Drop SQL views
+1144-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1145:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Swapping analytics tables: 'ORG_UNIT_TARGET'
+1146:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Swapping table: 'analytics_orgunittarget'
+1147:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Master table exists: 'false', skip master table: 'false'
+1148-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1149-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Create SQL views
+1150-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1151:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update done: 'analytics_orgunittarget': 00:00:00.014
+1152:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analytics table update parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}
+1153:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Starting update of type: OWNERSHIP, table name: 'analytics_ownership', parallel jobs: 5: 00:00:00.000
+1154:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validating analytics table: OWNERSHIP
+1155:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validated analytics tables with outcome: true
+1156:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update start: analytics_ownership, earliest: null, parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}: 00:00:00.005
+1157:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Performed pre-create table work: 'OWNERSHIP': 00:00:00.005
+1158-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Performing pre-create table work
+1159-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Dropping staging tables: 'OWNERSHIP'
+1160-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1161:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Dropped staging tables: 00:00:00.005
+1162:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating analytics tables: 'OWNERSHIP'
+1163:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Creating table: 'analytics_ownership_w3lsfzh3udq_temp', columns: '6'
+1164-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1165:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created analytics tables: 00:00:00.007
+1166:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Populating 1 analytics tables: 'OWNERSHIP'
+1167:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populate table task number: 1
+1168:INFO  org.hisp.dhis.analytics.table.JdbcOwnershipAnalyticsTableManager [pool-5-thread-1] OwnershipAnalytics query row count was 0 for table 'analytics_ownership_w3lsfzh3udq_temp'
+1169:INFO  org.hisp.dhis.analytics.table.JdbcOwnershipAnalyticsTableManager [pool-5-thread-1] Populate table 'analytics_ownership_w3lsfzh3udq_temp' in: '0.027563 sec.'
+1170-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1171:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populated analytics tables: 00:00:00.036
+1172:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Invoking analytics table hooks: 'OWNERSHIP'
+1173:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Invoked analytics table hooks: 00:00:00.037
+1174:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Applied aggregation levels: 00:00:00.038
+1175-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating 6 indexes: 'OWNERSHIP'
+1176:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created indexes: 00:00:00.041
+1177:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Analyzing analytics tables: 'OWNERSHIP'
+1178:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analyzed tables: 00:00:00.043
+1179-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Drop SQL views
+1180-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1181:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Swapping analytics tables: 'OWNERSHIP'
+1182:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Swapping table: 'analytics_ownership_w3lsfzh3udq'
+1183:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Master table exists: 'false', skip master table: 'false'
+1184-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1185-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Create SQL views
+1186-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1187:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update done: 'analytics_ownership': 00:00:00.045
+1188:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analytics table update parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}
+1189:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Starting update of type: EVENT, table name: 'analytics_event', parallel jobs: 5: 00:00:00.000
+1190:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validating analytics table: EVENT
+1191:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validated analytics tables with outcome: true
+1192:INFO  org.hisp.dhis.analytics.table.JdbcEventAnalyticsTableManager [pool-5-thread-1] Get tables using earliest: null, spatial support: true
+1193:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update start: analytics_event, earliest: null, parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}: 00:00:00.737
+1194:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Performed pre-create table work: 'EVENT': 00:00:00.737
+1195-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Performing pre-create table work
+1196-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Dropping staging tables: 'EVENT'
+1197-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1198:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Dropped staging tables: 00:00:00.737
+1199:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating analytics tables: 'EVENT'
+1200:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Creating table: 'analytics_event_w3lsfzh3udq_temp', columns: '515'
+1201:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Creating table: 'analytics_event_w3lsfzh3udq_2024_temp', columns: '0'
+1202-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1203:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created analytics tables: 00:00:00.756
+1204:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populate table task number: 1
+1205:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Populating 1 analytics tables: 'EVENT'
+1206:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Populating table: 'analytics_event_w3lsfzh3udq_2024_temp' in: 206.425100 sec.
+1207-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1208:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populated analytics tables: 00:03:27.190
+1209:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Invoking analytics table hooks: 'EVENT'
+1210:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Invoked analytics table hooks: 00:03:27.191
+1211:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Applied aggregation levels: 00:03:27.191
+1212-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating 459 indexes: 'EVENT'
+1213:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created indexes: 00:04:07.631
+1214:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Analyzing analytics tables: 'EVENT'
+1215:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analyzed tables: 00:04:09.978
+1216-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Drop SQL views
+1217-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1218:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Swapping analytics tables: 'EVENT'
+1219:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Swapping table: 'analytics_event_w3lsfzh3udq'
+1220:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Master table exists: 'false', skip master table: 'false'
+1221-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1222-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Create SQL views
+1223-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1224:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update done: 'analytics_event': 00:04:09.984
+1225:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analytics table update parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}
+1226:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Starting update of type: VALIDATION_RESULT, table name: 'analytics_validationresult', parallel jobs: 5: 00:00:00.000
+1227:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validating analytics table: VALIDATION_RESULT
+1228:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validated analytics tables with outcome: false
+1229:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analytics table update parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}
+1230:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Starting update of type: ENROLLMENT, table name: 'analytics_enrollment', parallel jobs: 5: 00:00:00.000
+1231:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validating analytics table: ENROLLMENT
+1232:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Validated analytics tables with outcome: true
+1233:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update start: analytics_enrollment, earliest: null, parameters: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, start time=2026-12-23T13:04:20}: 00:00:00.012
+1234:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Performed pre-create table work: 'ENROLLMENT': 00:00:00.012
+1235-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Performing pre-create table work
+1236-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Dropping staging tables: 'ENROLLMENT'
+1237-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1238:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Dropped staging tables: 00:00:00.012
+1239:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Creating table: 'analytics_enrollment_w3lsfzh3udq_temp', columns: '62'
+1240:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating analytics tables: 'ENROLLMENT'
+1241:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created analytics tables: 00:00:00.016
+1242-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1243:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Populating 1 analytics tables: 'ENROLLMENT'
+1244:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populate table task number: 1
+1245:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Populating table: 'analytics_enrollment_w3lsfzh3udq_temp' in: 0.011016 sec.
+1246:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Populated analytics tables: 00:00:00.029
+1247-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1248:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Invoking analytics table hooks: 'ENROLLMENT'
+1249:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Invoked analytics table hooks: 00:00:00.030
+1250:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Applied aggregation levels: 00:00:00.031
+1251-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Creating 56 indexes: 'ENROLLMENT'
+1252:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Created indexes: 00:00:00.052
+1253:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Analyzing analytics tables: 'ENROLLMENT'
+1254:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Analyzed tables: 00:00:00.057
+1255-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Drop SQL views
+1256-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1257:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Swapping analytics tables: 'ENROLLMENT'
+1258:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Swapping table: 'analytics_enrollment_w3lsfzh3udq'
+1259:INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-1] Master table exists: 'false', skip master table: 'false'
+1260-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 1 successful and 0 failed items
+1261-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Create SQL views
+1262:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-1] Table update done: 'analytics_enrollment': 00:00:00.061
+1263-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] 0 successful and 0 failed items
+1264-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Updating system settings
+1265-INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Invalidate analytics caches
+1266-INFO  org.hisp.dhis.analytics.cache.AnalyticsCache [pool-5-thread-1] Analytics cache cleared
+1267-INFO  org.hisp.dhis.analytics.cache.OutliersCache [pool-5-thread-1] Analytics outliers cache cleared
+1268:INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableGenerator [pool-5-thread-1] Analytics tables updated: 00:05:17.232
+1269:INFO  org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] Analytics tables updated: 00:05:17.232

@@ -1,0 +1,55 @@
+{
+ "run_date": "2026-12-22",
+ "script": "6. retinal imaging and OCTA/retinal_event_date_repair.py",
+ "mode": "repair",
+ "scope": "all participants",
+ "totals": {
+  "Retinal Photography": {
+   "events": 93880,
+   "already_correct": 0,
+   "to_update": 93880,
+   "updated": 93880
+  },
+  "Retinal OCTA": {
+   "events": 24549,
+   "already_correct": 0,
+   "to_update": 24549,
+   "updated": 24549
+  },
+  "participants": 2279,
+  "participants_without_visit_date": 0
+ },
+ "participants_failed": 0,
+ "write": {
+  "events": 118429,
+  "batches": 4537,
+  "batch_size": 200,
+  "seconds": 3097.3,
+  "events_per_second": 38.2
+ },
+ "elapsed_seconds": 3667,
+ "pilot": {
+  "participants": 1,
+  "events_updated": {
+   "Retinal Photography": 40,
+   "Retinal OCTA": 11
+  },
+  "note": "Run first with --person-id on one participant, with the same script; its events were read back and its preview files checked before the full run."
+ },
+ "all_runs": {
+  "participants": 2280,
+  "events_updated": {
+   "Retinal Photography": 93920,
+   "Retinal OCTA": 24560,
+   "total": 118480
+  },
+  "participants_failed": 0
+ },
+ "dates_before_repair": {
+  "events": 118480,
+  "month": "2026-08",
+  "first_day": "2026-08-17",
+  "last_day": "2026-08-19",
+  "note": "Old dates saved before the write, in a checkpoint file that is not published."
+ }
+}

@@ -1,0 +1,8 @@
+DETECTED     sample instead of population standard deviation
+DETECTED     heart rate zero fill kept
+DETECTED     repeated sleep segments kept
+DETECTED     activity steps not shared between hours
+DETECTED     humidity limit inclusive instead of exclusive
+DETECTED     upper reference limit inclusive
+DETECTED     environment mean rounded to one decimal
+DETECTED     hour boundary shifted by one minute

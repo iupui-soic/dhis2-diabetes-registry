@@ -1,0 +1,11 @@
+# Registry: the analytics run that failed on 2026-10-30. Collected read-only on 2026-12-23.
+# Source: log of the DATABASE container dhis2-core-db-1, 09:00 to 10:26 UTC, checkpoint lines left out.
+# The DHIS2 container's own log of the failure no longer exists: that container was
+# re-created at 2026-10-30T10:25:50Z, five minutes after the error, and its log starts there.
+# DHIS2 2.44-SNAPSHOT, revision fc846bf, image dhis2/core-dev@sha256:3fc0cd4364be...
+2026-10-30 10:19:08.206 UTC [2312031] LOG:  skipping vacuum of "analytics_te_event_ogtpigthkbf_2024_temp" --- lock not available
+2026-10-30 10:20:09.508 UTC [2312503] ERROR:  canceling autovacuum task
+2026-10-30 10:20:09.508 UTC [2312503] CONTEXT:  while scanning block 5309 of relation "public.analytics_te_event_ogtpigthkbf_2024_temp"
+	automatic vacuum of table "dhis.public.analytics_te_event_ogtpigthkbf_2024_temp"
+2026-10-30 10:20:30.948 UTC [2299672] ERROR:  column "yearly" does not exist at character 70
+2026-10-30 10:20:30.948 UTC [2299672] STATEMENT:  create unlogged table "analytics_event_w3lsfzh3udq_1991_temp" (check(yearly = '1991')) inherits ("analytics_event_w3lsfzh3udq_temp")

@@ -1,0 +1,28 @@
+# database size, then the 25 largest tables with indexes (size, rows estimated by the planner)
+database	3049 MB
+analytics_event_w3lsfzh3udq_2024	2172 MB	345039
+analytics_te_event_ogtpigthkbf_2024	476 MB	345000
+trackerevent	342 MB	345027
+analytics_rs_dateperiodstructure	7688 kB	28124
+spatial_ref_sys	7144 kB	8500
+analytics_enrollment_w3lsfzh3udq	1432 kB	100
+analytics_te_ogtpigthkbf	1000 kB	100
+analytics_te_enrollment_ogtpigthkbf	536 kB	100
+fileresource	464 kB	897
+dataelement	392 kB	445
+programstagedataelement	320 kB	520
+analytics_rs_dataelementstructure	264 kB	445
+jobconfiguration	256 kB	11
+icon	248 kB	897
+trackedentity	176 kB	98
+enrollment	176 kB	56
+userinfo	160 kB	-1
+analytics_rs_dataelementcategoryoptioncombo	144 kB	445
+organisationunit	144 kB	-1
+flyway_schema_history	136 kB	376
+analytics_completenesstarget	128 kB	0
+categoryoption	112 kB	-1
+programstage	104 kB	27
+trackedentityprogramowner	96 kB	56
+analytics_ownership_w3lsfzh3udq	96 kB	0
+analytics tables in all	2660 MB

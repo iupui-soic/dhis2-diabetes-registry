@@ -1,0 +1,36 @@
+# How the registry's hourly events were loaded, from their creation times in the registry database.
+# Collected read-only on 2026-12-23. Times are UTC. No participant identifiers. Benchmark figures are from run A.
+# 'overlapping' = participants whose events begin before the previous participant's have ended. 0 means one at a time.
+
+== 5 August 2026, 03:06-03:48 (steady part of the load)
+# participants | events | overlapping | events per participant | events per second | mean participants open
+2205 | 3731901 | 0 | 1692 | 1481 | 0.70
+
+== 10-11 August 2026, 19:10-04:25, the 8 Environment stages
+# participants | events | overlapping | events per second
+2230 | 4314816 | 0 | 130
+
+== batches: count sampled | median events | max events | median ms from one batch to the next (client time included)
+5 Aug 03:33-03:38:   1105 | 500 | 500 | 256
+10 Aug 22:00-22:20:  1576 | 100 | 100 | 643
+benchmark run A:      313 | 200 | 200 | 405
+
+== 5 August per 3 minutes: start | events | events per second
+2026-08-05 03:00:00 | 4206 | 23
+2026-08-05 03:03:00 | 24899 | 138
+2026-08-05 03:06:00 | 250545 | 1391
+2026-08-05 03:09:00 | 261448 | 1452
+2026-08-05 03:12:00 | 266519 | 1480
+2026-08-05 03:15:00 | 264055 | 1466
+2026-08-05 03:18:00 | 283349 | 1574
+2026-08-05 03:21:00 | 240930 | 1338
+2026-08-05 03:24:00 | 256162 | 1423
+2026-08-05 03:27:00 | 223962 | 1244
+2026-08-05 03:30:00 | 285959 | 1588
+2026-08-05 03:33:00 | 284004 | 1577
+2026-08-05 03:36:00 | 284307 | 1579
+2026-08-05 03:39:00 | 281344 | 1563
+2026-08-05 03:42:00 | 274726 | 1526
+2026-08-05 03:45:00 | 274591 | 1525
+2026-08-05 03:48:00 | 52799 | 293
+2026-08-05 03:51:00 | 2103 | 11

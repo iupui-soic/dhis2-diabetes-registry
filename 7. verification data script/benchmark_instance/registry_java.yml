@@ -1,0 +1,9 @@
+# Java options and log configuration of the registry's web container.
+# The debug and JMX ports stay inside the container network: none is published.
+services:
+  web:
+    environment:
+      JAVA_TOOL_OPTIONS: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:8081 -Dlog4j2.configurationFile=/opt/dhis2/log4j2.xml -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=9011 -Dcom.sun.management.jmxremote.local.only=false -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false"
+      CATALINA_OPTS: "-Dcontext.path=''"
+    volumes:
+      - ./log4j2.xml:/opt/dhis2/log4j2.xml:ro

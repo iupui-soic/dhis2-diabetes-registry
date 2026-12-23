@@ -80,6 +80,15 @@ Diagnosis pairing. Events were matched to the first source row with the same
       code, so a code recurring on two dates was compared against the wrong
       row. Both sides are now sorted within a code and paired in order.
 
+Event dates. For the per-record stages the comparison covered the stored data
+      elements only, so an event carrying the wrong date passed: all 118,480
+      retinal events held the date of import (M-05) through every earlier
+      run. The event date is now compared with the source date for each
+      paired event: the study visit for images and electrocardiograms, the
+      condition start date for diagnoses. It is counted apart from the
+      values compared, so that those totals stay comparable between runs,
+      and a wrong date is a discrepancy like any other.
+
 What this does not show. The hourly groups recompute the source with the
 same aggregation functions the importers used, so they establish that the
 registry holds what that code computed. They do not test the aggregation
@@ -248,6 +257,10 @@ class Tally:
         self.unmatched_events = 0
         self.unmatched_source = 0
         self.participants_checked = 0
+        # Event dates of per-record stages; see compare_event_date.
+        self.event_dates_compared = 0
+        self.event_dates_matched = 0
+        self.event_dates_mismatched = 0
         # Humidity lists stored in full before the 20-entry cap; see compare_keyed.
         self.legacy_uncapped = 0
         # Source records repeated verbatim in the export (sleep segments).
@@ -265,7 +278,8 @@ class Tally:
 
     @property
     def discrepancies(self):
-        return self.mismatched + self.unmatched_events + self.unmatched_source
+        return (self.mismatched + self.unmatched_events + self.unmatched_source
+                + self.event_dates_mismatched)
 
     @property
     def total_compared(self):
@@ -275,6 +289,7 @@ class Tally:
         return self.by_stage.setdefault(stage or self.group, {
             "compared": 0, "matched": 0, "empty_as_expected": 0, "mismatched": 0,
             "no_source": 0, "no_event": 0, "fields": set(),
+            "event_dates_compared": 0, "event_dates_matched": 0,
         })
 
     def note_unmatched(self, stage, events=0, source=0):
@@ -316,6 +331,30 @@ class Tally:
                 **context,
             })
 
+    def compare_event_date(self, occurred_at, source_date, **context):
+        """Count the date of one per-record event against its source date.
+
+        occurredAt belongs to the event and is not a data element, so it is
+        counted here and not among the values compared. Only the first few
+        mismatches are kept with their context, because a wrong date is
+        usually wrong on every event of a stage.
+        """
+        stored = str(occurred_at or "")[:10]
+        expected = str(source_date or "")[:10]
+        entry = self._stage(context.get("stage"))
+        self.event_dates_compared += 1
+        entry["event_dates_compared"] += 1
+        if stored and stored == expected:
+            self.event_dates_matched += 1
+            entry["event_dates_matched"] += 1
+            return
+        self.event_dates_mismatched += 1
+        if sum(m.get("field") == "occurredAt" for m in self.mismatches) < 20:
+            self.mismatches.append({
+                "group": self.group, "dhis2": stored or None, "source": expected or None,
+                "expect_empty": False, "field": "occurredAt", **context,
+            })
+
     def as_dict(self):
         agreed = self.matched + self.empty_as_expected
         rate = (100 * agreed / self.total_compared) if self.total_compared else None
@@ -328,6 +367,9 @@ class Tally:
             "events_with_no_source_hour": self.unmatched_events,
             "source_hours_with_no_event": self.unmatched_source,
             "discrepancies": self.discrepancies,
+            "event_dates_compared": self.event_dates_compared,
+            "event_dates_matched": self.event_dates_matched,
+            "event_dates_mismatched": self.event_dates_mismatched,
             "agreement_pct": round(rate, 4) if rate is not None else None,
             "flagged_time_lists_stored_uncapped": self.legacy_uncapped,
             "source_records_repeated": self.source_repeats,
@@ -770,24 +812,27 @@ def verify_diagnosis(session, registry, participants, limit=None):
     date_de = registry.data_element("Diagnosis Date")
     tally = Tally("diagnosis")
 
-    def by_code(triples):
+    def by_code(records):
         grouped = {}
-        for code, date, label in triples:
-            grouped.setdefault(code, []).append((date or "", label or ""))
-        return {code: sorted(pairs) for code, pairs in grouped.items()}
+        for code, date, label, *occurred in records:
+            grouped.setdefault(code, []).append((date or "", label or "", *occurred))
+        return {code: sorted(pairs, key=lambda p: tuple(str(x or "") for x in p))
+                for code, pairs in grouped.items()}
 
     for tei, pid in every_participant(participants, limit):
         events = dhis2.fetch_events(session, M.PROGRAM_UID, stage_uid, tei)
         source = by_code(by_person.get(pid, []))
         stored = by_code(
-            (event_value(e, code_de), event_value(e, date_de), event_value(e, label_de))
+            (event_value(e, code_de), event_value(e, date_de), event_value(e, label_de),
+             e.get("occurredAt"))
             for e in events
         )
         if source or stored:
             tally.participants_checked += 1
         for code in set(source) | set(stored):
             src, reg = source.get(code, []), stored.get(code, [])
-            for (s_date, s_label), (r_date, r_label) in zip(src, reg):
+            for (s_date, s_label), (r_date, r_label, r_occurred) in zip(src, reg):
+                tally.compare_event_date(r_occurred, s_date, pid=pid, code=code)
                 tally.compare(r_date, s_date, pid=pid, field="date", code=code)
                 tally.compare(r_label, s_label, expect_empty=is_empty(s_label),
                               pid=pid, field="label", code=code)
@@ -795,6 +840,12 @@ def verify_diagnosis(session, registry, participants, limit=None):
             tally.unmatched_events += max(0, len(reg) - len(src))
     count_source_outside_registry(tally, by_person, participants, limit)
     return tally
+
+
+def study_visit_dates():
+    """person_id to study visit date, the date a per-record event should carry."""
+    visits = pd.read_csv(aireadi.participants_file(), sep="\t", dtype=str)
+    return dict(zip(visits["person_id"], visits["study_visit_date"]))
 
 
 def manifest_rows(modality):
@@ -811,6 +862,7 @@ def verify_retinal_photography(session, registry, participants, limit=None):
     by_person = manifest_rows("retinal_photography")
     stage_uid = registry.stage("Retinal Photography")
     fields = M.RETINAL_PHOTOGRAPHY_FIELD_UIDS
+    visit_dates = study_visit_dates()
     tally = Tally("retinal_photography")
 
     for tei, pid in every_participant(participants, limit):
@@ -822,6 +874,8 @@ def verify_retinal_photography(session, registry, participants, limit=None):
                              lambda r: r.get("sop_instance_uid"))
         for event, row in pairs:
             sop = row.get("sop_instance_uid")
+            tally.compare_event_date(event.get("occurredAt"), visit_dates.get(pid),
+                                     pid=pid, sop=sop)
             for column in RETINAL_PHOTOGRAPHY_COLUMNS:
                 tally.compare(event_value(event, fields[column]), row.get(column),
                               expect_empty=is_empty(row.get(column)),
@@ -849,6 +903,7 @@ def verify_retinal_octa(session, registry, participants, limit=None):
     fields["enface_file_path"] = registry.maybe_data_element(
         "Retinal OCTA - En-face DICOM File Path"
     )
+    visit_dates = study_visit_dates()
     tally = Tally("retinal_octa")
 
     for tei, pid in every_participant(participants, limit):
@@ -860,6 +915,8 @@ def verify_retinal_octa(session, registry, participants, limit=None):
                              lambda r: r.get("flow_cube_sop_instance_uid"))
         for event, row in pairs:
             sop = row.get("flow_cube_sop_instance_uid")
+            tally.compare_event_date(event.get("occurredAt"), visit_dates.get(pid),
+                                     pid=pid, sop=sop)
             slot = superficial_enface_slot(row)
             expected = {key: row.get(column) for key, column in RETINAL_OCTA_COLUMNS.items()}
             expected["enface_layer"] = row.get(f"associated_enface_{slot}_ophthalmic_image_type")
@@ -980,6 +1037,8 @@ def verify_ecg(session, registry, participants, limit=None):
             path = aireadi.resolve("cardiac_ecg", row["wfdb_hea_filepath"])
             header, comments = read_wfdb_header(path)
             expected = expected_ecg_values(header, comments, row, visit_dates.get(pid))
+            tally.compare_event_date(event.get("occurredAt"), visit_dates.get(pid),
+                                     pid=pid, header=row["wfdb_hea_filepath"])
             for name, value in expected.items():
                 tally.compare(event_value(event, registry.data_element(name)), value,
                               expect_empty=is_empty(value), pid=pid, field=name,
@@ -1066,7 +1125,8 @@ def record_mismatches(group, mismatches):
 SUMMED = ("values_compared", "matched", "empty_as_expected", "mismatched",
           "events_with_no_source_hour", "source_hours_with_no_event", "discrepancies",
           "participants_with_records", "flagged_time_lists_stored_uncapped",
-          "source_records_repeated")
+          "source_records_repeated", "event_dates_compared", "event_dates_matched",
+          "event_dates_mismatched")
 
 
 def merge_checkpoints(paths):
@@ -1092,9 +1152,12 @@ def merge_checkpoints(paths):
             for stage, e in r.get("by_stage", {}).items():
                 s = stages.setdefault(stage, {"compared": 0, "matched": 0, "empty_as_expected": 0,
                                               "mismatched": 0, "no_source": 0, "no_event": 0,
+                                              "event_dates_compared": 0,
+                                              "event_dates_matched": 0,
                                               "fields_compared": []})
                 for key in ("compared", "matched", "empty_as_expected", "mismatched",
-                            "no_source", "no_event"):
+                            "no_source", "no_event", "event_dates_compared",
+                            "event_dates_matched"):
                     s[key] += e.get(key, 0)
                 s["fields_compared"] = sorted(set(s["fields_compared"]) | set(e["fields_compared"]))
     for m in merged.values():
@@ -1331,6 +1394,10 @@ def main():
     print()
     print(f"  Values compared: {compared}")
     print(f"  Discrepancies:   {discrepancies}")
+    dates = sum(r.get("event_dates_compared") or 0 for r in results.values())
+    if dates:
+        wrong = sum(r.get("event_dates_mismatched") or 0 for r in results.values())
+        print(f"  Event dates of per-record stages compared: {dates}, not matching: {wrong}")
     if compared:
         print(f"  Agreement:       {100 * agreed / compared:.4f}%")
     for group, r in results.items():

@@ -1,0 +1,16 @@
+Run A (registry_build): what the server log shows for the two analytics attempts that scaling_benchmark_registry_build.json
+lists as completed, about 621 s, no error. DHIS2 marked each task completed about ten minutes after its last message, while it was
+still working, and the benchmark stopped watching there.
+
+1,000 participants: went on after the benchmark stopped watching at about 10:06:41 and failed at 10:10:50 (14m30s) on the yearly column.
+2026-12-23T09:56:20.008760149Z INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableGenerator [pool-5-thread-3] Analytics table update params: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, sta
+2026-12-23T10:10:21.157201964Z INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-3] Populating table: 'analytics_te_event_ogtpigthkbf_2024_temp' in: 828.357058 sec.
+2026-12-23T10:10:50.338399720Z ERROR org.hisp.dhis.system.notification.DefaultNotifier [pool-4-thread-1] StatementCallback; bad SQL grammar [create unlogged table "analytics_event_w3lsfzh3udq_2024_temp" (check(yearly = '2024')) inherits ("analytics_event_w3lsfzh3udq_temp");]
+2026-12-23T10:10:50.338593928Z WARN  org.hisp.dhis.scheduling.RecordingJobProgress [pool-5-thread-3] [ANALYTICS_TABLE gRiMxRVGt8b] Process aborted after 14m30.328s: aborted after error: StatementCallback; bad SQL grammar [create unlogged table "analytics_event_w3lsfzh3udq_2024_temp" (check(yearly = '2024')) inherits ("analytics_
+2026-12-23T10:10:50.339340284Z ERROR org.hisp.dhis.scheduling.RecordingJobProgress [pool-5-thread-3] [ANALYTICS_TABLE gRiMxRVGt8b] Item failed after 0.019s: StatementCallback; bad SQL grammar [create unlogged table "analytics_event_w3lsfzh3udq_2024_temp" (check(yearly = '2024')) inherits ("analytics_event_w3lsfzh3udq_temp");]
+2026-12-23T10:10:50.339349952Z org.springframework.jdbc.BadSqlGrammarException: StatementCallback; bad SQL grammar [create unlogged table "analytics_event_w3lsfzh3udq_2024_temp" (check(yearly = '2024')) inherits ("analytics_event_w3lsfzh3udq_temp");]
+
+2,280 participants: still filling the tracked-entity events table when the test instance was removed at about 12:50:49. Outcome not observed.
+2026-12-23T12:40:20.015090753Z INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableGenerator [pool-5-thread-3] Analytics table update params: AnalyticsTableUpdateParams{last years=null, skip resource tables=false, refresh period resource table=false, skip table types=[], skip programs=[], skip outliers statistics=false, sta
+2026-12-23T12:40:37.301132694Z INFO  org.hisp.dhis.analytics.table.AbstractJdbcTableManager [pool-5-thread-3] Creating table: 'analytics_te_event_ogtpigthkbf_2024_temp', columns: '0'
+2026-12-23T12:40:37.303537388Z INFO  org.hisp.dhis.analytics.table.DefaultAnalyticsTableService [pool-5-thread-3] Populate table task number: 1

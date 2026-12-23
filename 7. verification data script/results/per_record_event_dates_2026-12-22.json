@@ -1,0 +1,124 @@
+{
+ "run_date": "2026-12-22",
+ "script": "7. verification data script/stratified_sample_verification.py --fresh --groups retinal_photography,retinal_octa,ecg,diagnosis",
+ "what": "Per-record stages, every participant and every event. The event date (occurredAt) is compared with the study visit date for images and electrocardiograms and with the condition start date for diagnoses, and is counted apart from the stored values.",
+ "before_repair": {
+  "groups": {
+   "retinal_photography": {
+    "values_compared": 939200,
+    "matched": 939200,
+    "empty_as_expected": 0,
+    "mismatched": 0,
+    "events_with_no_source_hour": 0,
+    "source_hours_with_no_event": 0,
+    "event_dates_compared": 93920,
+    "event_dates_matched": 0,
+    "event_dates_mismatched": 93920
+   },
+   "retinal_octa": {
+    "values_compared": 368400,
+    "matched": 368360,
+    "empty_as_expected": 40,
+    "mismatched": 0,
+    "events_with_no_source_hour": 0,
+    "source_hours_with_no_event": 0,
+    "event_dates_compared": 24560,
+    "event_dates_matched": 0,
+    "event_dates_mismatched": 24560
+   },
+   "ecg": {
+    "values_compared": 63196,
+    "matched": 58767,
+    "empty_as_expected": 4429,
+    "mismatched": 0,
+    "events_with_no_source_hour": 0,
+    "source_hours_with_no_event": 0,
+    "event_dates_compared": 2257,
+    "event_dates_matched": 2257,
+    "event_dates_mismatched": 0
+   },
+   "diagnosis": {
+    "values_compared": 24750,
+    "matched": 24750,
+    "empty_as_expected": 0,
+    "mismatched": 0,
+    "events_with_no_source_hour": 0,
+    "source_hours_with_no_event": 0,
+    "event_dates_compared": 12375,
+    "event_dates_matched": 12375,
+    "event_dates_mismatched": 0
+   }
+  },
+  "total": {
+   "values_compared": 1395546,
+   "matched": 1391077,
+   "empty_as_expected": 4469,
+   "mismatched": 0,
+   "events_with_no_source_hour": 0,
+   "source_hours_with_no_event": 0,
+   "event_dates_compared": 133112,
+   "event_dates_matched": 14632,
+   "event_dates_mismatched": 118480
+  }
+ },
+ "after_repair": {
+  "groups": {
+   "retinal_photography": {
+    "values_compared": 939200,
+    "matched": 939200,
+    "empty_as_expected": 0,
+    "mismatched": 0,
+    "events_with_no_source_hour": 0,
+    "source_hours_with_no_event": 0,
+    "event_dates_compared": 93920,
+    "event_dates_matched": 93920,
+    "event_dates_mismatched": 0
+   },
+   "retinal_octa": {
+    "values_compared": 368400,
+    "matched": 368360,
+    "empty_as_expected": 40,
+    "mismatched": 0,
+    "events_with_no_source_hour": 0,
+    "source_hours_with_no_event": 0,
+    "event_dates_compared": 24560,
+    "event_dates_matched": 24560,
+    "event_dates_mismatched": 0
+   },
+   "ecg": {
+    "values_compared": 63196,
+    "matched": 58767,
+    "empty_as_expected": 4429,
+    "mismatched": 0,
+    "events_with_no_source_hour": 0,
+    "source_hours_with_no_event": 0,
+    "event_dates_compared": 2257,
+    "event_dates_matched": 2257,
+    "event_dates_mismatched": 0
+   },
+   "diagnosis": {
+    "values_compared": 24750,
+    "matched": 24750,
+    "empty_as_expected": 0,
+    "mismatched": 0,
+    "events_with_no_source_hour": 0,
+    "source_hours_with_no_event": 0,
+    "event_dates_compared": 12375,
+    "event_dates_matched": 12375,
+    "event_dates_mismatched": 0
+   }
+  },
+  "total": {
+   "values_compared": 1395546,
+   "matched": 1391077,
+   "empty_as_expected": 4469,
+   "mismatched": 0,
+   "events_with_no_source_hour": 0,
+   "source_hours_with_no_event": 0,
+   "event_dates_compared": 133112,
+   "event_dates_matched": 133112,
+   "event_dates_mismatched": 0
+  }
+ },
+ "repair": "6. retinal imaging and OCTA/retinal_event_date_repair.py"
+}

@@ -1,0 +1,133 @@
+{
+ "mode": "registry against raw files",
+ "participants": 200,
+ "seed": 719523345,
+ "by_stage": {
+  "Wearable - Heart Rate": {
+   "events": 43822,
+   "compared": 569686,
+   "agree": 508248,
+   "empty_both": 61438,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Wearable - Respiratory Rate": {
+   "events": 43841,
+   "compared": 569933,
+   "agree": 497944,
+   "empty_both": 71989,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Wearable - Activity": {
+   "events": 87906,
+   "compared": 351624,
+   "agree": 351624,
+   "empty_both": 0,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Wearable - Calories": {
+   "events": 29689,
+   "compared": 118756,
+   "agree": 118756,
+   "empty_both": 0,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Wearable - Sleep": {
+   "events": 35322,
+   "compared": 105966,
+   "agree": 105966,
+   "empty_both": 0,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - pm1": {
+   "events": 48506,
+   "compared": 339542,
+   "agree": 339541,
+   "empty_both": 1,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - pm2.5": {
+   "events": 48506,
+   "compared": 339542,
+   "agree": 339541,
+   "empty_both": 1,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - pm4": {
+   "events": 48506,
+   "compared": 339542,
+   "agree": 339541,
+   "empty_both": 1,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - pm10": {
+   "events": 48506,
+   "compared": 339542,
+   "agree": 339541,
+   "empty_both": 1,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - hum": {
+   "events": 48506,
+   "compared": 533566,
+   "agree": 454765,
+   "empty_both": 78801,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - temp": {
+   "events": 48506,
+   "compared": 339542,
+   "agree": 339541,
+   "empty_both": 1,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - voc": {
+   "events": 48506,
+   "compared": 339542,
+   "agree": 339541,
+   "empty_both": 1,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Environment - nox": {
+   "events": 48506,
+   "compared": 339542,
+   "agree": 339541,
+   "empty_both": 1,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  }
+ },
+ "total": {
+  "events": 628628,
+  "compared": 4626325,
+  "agree": 4414090,
+  "empty_both": 212235,
+  "mismatch": 0,
+  "only_ours": 0,
+  "only_theirs": 0
+ }
+}

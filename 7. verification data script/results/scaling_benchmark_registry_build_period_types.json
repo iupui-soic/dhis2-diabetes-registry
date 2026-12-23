@@ -1,0 +1,230 @@
+{
+ "dhis2_version": "2.44-SNAPSHOT",
+ "revision": "fc846bf",
+ "build_time": "2026-07-23T15:12:29.000",
+ "database": "PostgreSQL 16.9",
+ "java": "17.0.17",
+ "server_cpus": 6,
+ "server_memory": "Mem Total in JVM: 554 Free in JVM: 140 Max Limit: 3998",
+ "run_date": "2026-12-23",
+ "client": "on the server",
+ "hours_per_stream": 230,
+ "dense_stages": 15,
+ "batch": 200,
+ "metadata_import": {
+  "created": 511,
+  "updated": 0,
+  "deleted": 0,
+  "ignored": 0,
+  "total": 511
+ },
+ "min_free_gib": 20.0,
+ "disk_free_gib_at_start": 283.3,
+ "levels": [
+  {
+   "participants_total": 100,
+   "load": {
+    "participants": 100,
+    "events": 345000,
+    "workers": 1,
+    "seconds": 722.0,
+    "events_per_s": 477.9,
+    "batch_latency": {
+     "n": 1800,
+     "p50_s": 0.4102,
+     "p95_s": 0.6296,
+     "max_s": 0.7299
+    },
+    "stopped_for_disk": false
+   },
+   "load_resources": {
+    "cpu_mean_pct": 18.3,
+    "cpu_p95_pct": 22.8,
+    "memory_peak_gib": 2.71,
+    "disk_written_gib": 1.55
+   },
+   "events_total": 345000,
+   "disk_free_gib_after_load": 282.6,
+   "queries": {
+    "one_participant_glucose": {
+     "n": 30,
+     "p50_s": 0.0654,
+     "p95_s": 0.0776,
+     "max_s": 0.1719
+    },
+    "count_all_glucose_hours": {
+     "n": 5,
+     "p50_s": 0.13,
+     "p95_s": 0.2087,
+     "max_s": 0.2087
+    },
+    "count_hours_below_70pct_tir": {
+     "n": 5,
+     "p50_s": 0.1463,
+     "p95_s": 0.1825,
+     "max_s": 0.1825
+    },
+    "cohort_scan_1_workers": {
+     "participants": 100,
+     "seconds": 5.82,
+     "requests_per_s": 17.2,
+     "n": 100,
+     "p50_s": 0.0567,
+     "p95_s": 0.0648,
+     "max_s": 0.1498
+    },
+    "cohort_scan_4_workers": {
+     "participants": 100,
+     "seconds": 1.71,
+     "requests_per_s": 58.4,
+     "n": 100,
+     "p50_s": 0.062,
+     "p95_s": 0.0834,
+     "max_s": 0.1887
+    },
+    "cohort_scan_8_workers": {
+     "participants": 100,
+     "seconds": 1.49,
+     "requests_per_s": 67.1,
+     "n": 100,
+     "p50_s": 0.1005,
+     "p95_s": 0.2786,
+     "max_s": 0.3975
+    }
+   },
+   "analytics": {
+    "seconds": 330.9,
+    "ended": "completed",
+    "succeeded": true,
+    "last_success": "2026-12-23T13:04:20.037",
+    "runtime_reported": "00:05:17.230",
+    "errors": [],
+    "messages": [
+     "2026-12-23T13:09:37.297 INFO Analytics tables updated: 00:05:17.232",
+     "2026-12-23T13:09:37.296 INFO Invalidate analytics caches",
+     "2026-12-23T13:09:37.295 INFO Updating system settings",
+     "2026-12-23T13:09:37.294 INFO 0 successful and 0 failed items",
+     "2026-12-23T13:09:37.293 INFO Create SQL views",
+     "2026-12-23T13:09:37.292 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:09:37.290 INFO Swapping analytics tables: 'ENROLLMENT'",
+     "2026-12-23T13:09:37.289 INFO 0 successful and 0 failed items",
+     "2026-12-23T13:09:37.288 INFO Drop SQL views",
+     "2026-12-23T13:09:37.286 INFO Analyzing analytics tables: 'ENROLLMENT'",
+     "2026-12-23T13:09:37.244 INFO Creating 56 indexes: 'ENROLLMENT'",
+     "2026-12-23T13:09:37.243 INFO Invoking analytics table hooks: 'ENROLLMENT'",
+     "2026-12-23T13:09:37.242 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:09:37.231 INFO Populating 1 analytics tables: 'ENROLLMENT'",
+     "2026-12-23T13:09:37.230 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:09:37.228 INFO Creating analytics tables: 'ENROLLMENT'",
+     "2026-12-23T13:09:37.227 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:09:37.226 INFO Dropping staging tables: 'ENROLLMENT'",
+     "2026-12-23T13:09:37.225 INFO Performing pre-create table work",
+     "2026-12-23T13:09:37.215 INFO Validated analytics tables with outcome: true",
+     "2026-12-23T13:09:37.214 INFO Validating analytics table: ENROLLMENT",
+     "2026-12-23T13:09:37.213 INFO Validated analytics tables with outcome: false",
+     "2026-12-23T13:09:37.212 INFO Validating analytics table: VALIDATION_RESULT",
+     "2026-12-23T13:09:37.211 INFO 0 successful and 0 failed items",
+     "2026-12-23T13:09:37.210 INFO Create SQL views",
+     "2026-12-23T13:09:37.209 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:09:37.207 INFO Swapping analytics tables: 'EVENT'",
+     "2026-12-23T13:09:37.206 INFO 0 successful and 0 failed items",
+     "2026-12-23T13:09:37.205 INFO Drop SQL views",
+     "2026-12-23T13:09:34.857 INFO Analyzing analytics tables: 'EVENT'",
+     "2026-12-23T13:08:54.420 INFO Creating 459 indexes: 'EVENT'",
+     "2026-12-23T13:08:54.417 INFO Invoking analytics table hooks: 'EVENT'",
+     "2026-12-23T13:08:54.416 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:05:27.983 INFO Populating 1 analytics tables: 'EVENT'",
+     "2026-12-23T13:05:27.982 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:05:27.967 INFO Creating analytics tables: 'EVENT'",
+     "2026-12-23T13:05:27.966 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:05:27.964 INFO Dropping staging tables: 'EVENT'",
+     "2026-12-23T13:05:27.963 INFO Performing pre-create table work",
+     "2026-12-23T13:05:27.246 INFO Validated analytics tables with outcome: true",
+     "2026-12-23T13:05:27.245 INFO Validating analytics table: EVENT",
+     "2026-12-23T13:05:27.244 INFO 0 successful and 0 failed items",
+     "2026-12-23T13:05:27.243 INFO Create SQL views",
+     "2026-12-23T13:05:27.242 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:05:27.240 INFO Swapping analytics tables: 'OWNERSHIP'",
+     "2026-12-23T13:05:27.239 INFO 0 successful and 0 failed items",
+     "2026-12-23T13:05:27.238 INFO Drop SQL views",
+     "2026-12-23T13:05:27.236 INFO Analyzing analytics tables: 'OWNERSHIP'",
+     "2026-12-23T13:05:27.230 INFO Creating 6 indexes: 'OWNERSHIP'",
+     "2026-12-23T13:05:27.229 INFO Invoking analytics table hooks: 'OWNERSHIP'",
+     "2026-12-23T13:05:27.228 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:05:27.226 INFO Populating 1 analytics tables: 'OWNERSHIP'",
+     "2026-12-23T13:05:27.225 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:05:27.223 INFO Creating analytics tables: 'OWNERSHIP'",
+     "2026-12-23T13:05:27.222 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:05:27.220 INFO Dropping staging tables: 'OWNERSHIP'",
+     "2026-12-23T13:05:27.219 INFO Performing pre-create table work",
+     "2026-12-23T13:05:27.218 INFO Validated analytics tables with outcome: true",
+     "2026-12-23T13:05:27.217 INFO Validating analytics table: OWNERSHIP",
+     "2026-12-23T13:05:27.216 INFO 0 successful and 0 failed items",
+     "2026-12-23T13:05:27.215 INFO Create SQL views",
+     "2026-12-23T13:05:27.214 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:05:27.212 INFO Swapping analytics tables: 'ORG_UNIT_TARGET'",
+     "2026-12-23T13:05:27.211 INFO 0 successful and 0 failed items",
+     "2026-12-23T13:05:27.210 INFO Drop SQL views",
+     "2026-12-23T13:05:27.208 INFO Analyzing analytics tables: 'ORG_UNIT_TARGET'",
+     "2026-12-23T13:05:27.204 INFO Creating 3 indexes: 'ORG_UNIT_TARGET'",
+     "2026-12-23T13:05:27.203 INFO Invoking analytics table hooks: 'ORG_UNIT_TARGET'",
+     "2026-12-23T13:05:27.202 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:05:27.200 INFO Populating 1 analytics tables: 'ORG_UNIT_TARGET'",
+     "2026-12-23T13:05:27.199 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:05:27.197 INFO Creating analytics tables: 'ORG_UNIT_TARGET'",
+     "2026-12-23T13:05:27.196 INFO 1 successful and 0 failed items",
+     "2026-12-23T13:05:27.194 INFO Dropping staging tables: 'ORG_UNIT_TARGET'",
+     "2026-12-23T13:05:27.193 INFO Performing pre-create table work",
+     "2026-12-23T13:05:27.192 INFO Validated analytics tables with outcome: true",
+     "2026-12-23T13:05:27.191 INFO Validating analytics table: ORG_UNIT_TARGET",
+     "2026-12-23T13:05:27.190 INFO 0 successful and 0 failed items",
+     "2026-12-23T13:05:27.189 INFO Create SQL views",
+     "2026-12-23T13:05:27.188 INFO 1 successful and 0 failed items"
+    ]
+   },
+   "analytics_resources": {
+    "cpu_mean_pct": 27.2,
+    "cpu_p95_pct": 99.7,
+    "memory_peak_gib": 2.97,
+    "disk_written_gib": 3.45
+   },
+   "disk_free_gib_after_analytics": 280.0,
+   "analytics_tables_gib": 2.6,
+   "analytics_queries": {
+    "glucose_hours_by_site": {
+     "seconds": [
+      0.205,
+      0.016,
+      0.013
+     ],
+     "median_s": 0.016,
+     "rows": 3
+    },
+    "mean_time_in_range_by_site": {
+     "seconds": [
+      0.088,
+      0.015,
+      0.013
+     ],
+     "median_s": 0.015,
+     "rows": 3
+    },
+    "glucose_hours_below_70pct_tir_by_site": {
+     "seconds": [
+      0.118,
+      0.039,
+      0.035
+     ],
+     "median_s": 0.039,
+     "rows": 3
+    }
+   },
+   "retried_responses": {}
+  }
+ ],
+ "machine": {
+  "cpus": 6,
+  "memory_gib": 15.6,
+  "swap_gib": 0.0
+ }
+}

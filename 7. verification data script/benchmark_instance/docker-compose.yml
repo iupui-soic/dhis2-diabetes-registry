@@ -1,0 +1,31 @@
+# Empty DHIS2 instance for scaling_benchmark.py. Its project name, network,
+# volumes and port are its own, so nothing here can reach the registry.
+# The two images are named by run_on_server.sh and are never pulled from here:
+# the "same build" run must use the image already on the machine.
+services:
+  db:
+    image: ${BENCH_DB_IMAGE:-unset}
+    pull_policy: never
+    environment:
+      POSTGRES_USER: dhis
+      POSTGRES_PASSWORD: dhis
+      POSTGRES_DB: dhis
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dhis -d dhis"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+  web:
+    image: ${BENCH_DHIS2_IMAGE:-unset}
+    pull_policy: never
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${BENCH_PORT:-8081}:8080"
+    volumes:
+      - ./dhis.conf:/opt/dhis2/dhis.conf:ro
+volumes:
+  db:

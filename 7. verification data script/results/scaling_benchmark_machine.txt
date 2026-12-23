@@ -1,0 +1,28 @@
+== machine
+cpus: 6
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          14           0           0          15
+memory available: 15 GiB   swap: 0 GiB
+== disk
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       291G  6.7G  284G   3% /
+== docker
+Docker version 29.1.3, build 29.1.3-0ubuntu3~22.04.2
+Docker Compose version 2.40.3+ds1-0ubuntu1~22.04.1
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          3         0         3.303GB   2.787kB (0%)
+Containers      0         0         0B        0B
+Local Volumes   0         0         0B        0B
+Build Cache     0         0         0B        0B
+== running containers
+NAMES     IMAGE     STATUS    PORTS
+== their images (give these exact names to 'up' for the same-build run)
+== DHIS2 settings of running containers (connection and secret lines left out)
+== port 8081
+free
+== python
+Python 3.10.12
+venv available
+== verdict
+free disk under /var/lib/docker: 284 GiB (floor for a run: 20 GiB, more is needed for analytics at full volume)
+memory available now: 15 GiB (needed before 'up': 10 GiB)

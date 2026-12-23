@@ -1,0 +1,34 @@
+{
+ "mode": "registry against raw files",
+ "participants": 200,
+ "seed": 719523345,
+ "by_stage": {
+  "Wearable - SpO2": {
+   "events": 6178,
+   "compared": 80314,
+   "agree": 77444,
+   "empty_both": 2870,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  },
+  "Wearable - Stress": {
+   "events": 43352,
+   "compared": 260112,
+   "agree": 260112,
+   "empty_both": 0,
+   "mismatch": 0,
+   "only_ours": 0,
+   "only_theirs": 0
+  }
+ },
+ "total": {
+  "events": 49530,
+  "compared": 340426,
+  "agree": 337556,
+  "empty_both": 2870,
+  "mismatch": 0,
+  "only_ours": 0,
+  "only_theirs": 0
+ }
+}
