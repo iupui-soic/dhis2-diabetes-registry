@@ -1,0 +1,343 @@
+kind,stage_uid,stage,name,uid,value_type,source_file,source_variable,rule,transformation,value_map,non_response_codes
+field,pPnmbpD0ezN,Vitals & Measurements,Heart Rate,WHhO6kGL75U,NUMBER,clinical_data/measurement.csv,pulse_vsorres,copy,copied,,
+field,pPnmbpD0ezN,Vitals & Measurements,Weight (kg),oKaRdebuFrE,NUMBER,clinical_data/measurement.csv,weight_vsorres,copy,copied,,
+field,pPnmbpD0ezN,Vitals & Measurements,Systolic Blood Pressure,OsNLjVHWGau,NUMBER,clinical_data/measurement.csv,bp1_sysbp_vsorres,copy,copied,,
+field,pPnmbpD0ezN,Vitals & Measurements,Height (cm),Smt9OBGhnuK,NUMBER,clinical_data/measurement.csv,height_vsorres,copy,copied,,
+field,pPnmbpD0ezN,Vitals & Measurements,Diastolic Blood Pressure,bgw9YooJeTY,NUMBER,clinical_data/measurement.csv,bp1_diabp_vsorres,copy,copied,,
+field,pPnmbpD0ezN,Vitals & Measurements,Waist Circumference (cm),D1dOOdTXglH,NUMBER,clinical_data/measurement.csv,waist_vsorres,copy,copied,,
+field,pPnmbpD0ezN,Vitals & Measurements,BMI,Ii6JDWYlgAA,NUMBER,clinical_data/measurement.csv,bmi_vsorres,copy,copied,,
+field,pPnmbpD0ezN,Vitals & Measurements,Waist-to-Hip Ratio,f50kEnydx9q,NUMBER,clinical_data/measurement.csv,whr_vsorres,copy,copied,,
+field,pPnmbpD0ezN,Vitals & Measurements,Hip Circumference (cm),iArp5B1Id9Z,NUMBER,clinical_data/measurement.csv,hip_vsorres,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd7,FfOhIPyrhsc,INTEGER,clinical_data/observation.csv,pxrd7,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,Food Security Q5,ZHSUPwePut0,TEXT,clinical_data/observation.csv,pxfi5,sentinel,"copied; codes 555, 777 and 888 set to missing",,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,sualckncf,ur6aZXMGUil,INTEGER,clinical_data/observation.csv,sualckncf,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxfi5,eoii77DCtRN,INTEGER,clinical_data/observation.csv,pxfi5,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd40,insdLRp8Z1B,INTEGER,clinical_data/observation.csv,pxrd40,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd42,MqwcJUfDlIL,INTEGER,clinical_data/observation.csv,pxrd42,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,ces5,LClJ7iX0CsF,INTEGER,clinical_data/observation.csv,ces5,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,suvpcdur,HP594IKjMFh,INTEGER,clinical_data/observation.csv,suvpcdur,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,fh_dm2sb,bA1sQ7qv6kI,INTEGER,clinical_data/observation.csv,fh_dm2sb,copy,copied,,555=Unknown;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd12,zOpo8m5A69m,INTEGER,clinical_data/observation.csv,pxrd12,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd24,YOpoKma09ib,INTEGER,clinical_data/observation.csv,pxrd24,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd51,Rn1hE3jo4j5,INTEGER,clinical_data/observation.csv,pxrd51,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,fh_dm2sbsp,DVvhX65juaZ,INTEGER,clinical_data/observation.csv,fh_dm2sbsp,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd16,rFxBqIEd4Nt,INTEGER,clinical_data/observation.csv,pxrd16,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne1,BHixkD2BYDJ,INTEGER,clinical_data/observation.csv,pxne1,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,paid_wr,sBATqDQXqQX,INTEGER,clinical_data/observation.csv,paid_wr,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxdhc3,Y6tNCJgMx8N,INTEGER,clinical_data/observation.csv,pxdhc3,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne14,MyUImvwEpdh,INTEGER,clinical_data/observation.csv,pxne14,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,susmkncf,xQMiC2Wh6ZC,INTEGER,clinical_data/observation.csv,susmkncf,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd19,Spy0Di8rcvn,INTEGER,clinical_data/observation.csv,pxrd19,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxji1,gUJEC1TVOJZ,INTEGER,clinical_data/observation.csv,pxji1,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,susmkdosfr,o9OVYBybox7,NUMBER,clinical_data/observation.csv,susmkdosfr,copy,copied,,999=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxhic7,DHnegxCtLIg,INTEGER,clinical_data/observation.csv,pxhic7,copy,copied,,777=Prefer not to say;999=Not Sure
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne8,O7EUOEFBe0R,INTEGER,clinical_data/observation.csv,pxne8,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxfi3,gHKNHO3lJLq,INTEGER,clinical_data/observation.csv,pxfi3,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd43,whk8UkzrdlV,INTEGER,clinical_data/observation.csv,pxrd43,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxahc6,Rtpq4efAHxo,INTEGER,clinical_data/observation.csv,pxahc6,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,ces2,cZrEmHHBrUc,INTEGER,clinical_data/observation.csv,ces2,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne10,YtYwZtZbTMd,INTEGER,clinical_data/observation.csv,pxne10,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd32,mEwepNLoFTV,INTEGER,clinical_data/observation.csv,pxrd32,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd39,Spc6HglIrij,INTEGER,clinical_data/observation.csv,pxrd39,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd49,nLIaaRvM0j4,INTEGER,clinical_data/observation.csv,pxrd49,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxep3,m7yq4QqMHRI,INTEGER,clinical_data/observation.csv,pxep3,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxpa1,bHuhkyiJjYZ,INTEGER,clinical_data/observation.csv,pxpa1,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,sumrjcdur,B8MzoRif49l,INTEGER,clinical_data/observation.csv,sumrjcdur,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,dri1,BTIJ3IQCIw9,INTEGER,clinical_data/observation.csv,dri1,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd21,JxdA4G3BZ79,INTEGER,clinical_data/observation.csv,pxrd21,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,Food Security Q3,Gy8H6h8l7qg,TEXT,clinical_data/observation.csv,pxfi3,sentinel,"copied; codes 555, 777 and 888 set to missing",,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,susmkstaage,Gt7fWJAEZye,NUMBER,clinical_data/observation.csv,susmkstaage,copy,copied,,999=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,fh_dm2pt,AmV27sjPbtE,INTEGER,clinical_data/observation.csv,fh_dm2pt,copy,copied,,555=Unknown;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,sumrjceddur,KAfKbu8lJzp,NUMBER,clinical_data/observation.csv,sumrjceddur,copy,copied,,999=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,suvpstage,eu1AbBumcRz,NUMBER,clinical_data/observation.csv,suvpstage,copy,copied,,999=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxdhc5,BaXg2Lnhv7g,INTEGER,clinical_data/observation.csv,pxdhc5,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd4,bQyE7IiVKW3,INTEGER,clinical_data/observation.csv,pxrd4,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxahc3,ARjpDEEyom8,INTEGER,clinical_data/observation.csv,pxahc3,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd53,jt2TA5eeUpw,INTEGER,clinical_data/observation.csv,pxrd53,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd10,QqjNBR38Mdg,INTEGER,clinical_data/observation.csv,pxrd10,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,ces3,VtqYKbuAWmQ,INTEGER,clinical_data/observation.csv,ces3,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd45,ddMTqN8ptdC,INTEGER,clinical_data/observation.csv,pxrd45,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd48,uL6SVya1NAH,INTEGER,clinical_data/observation.csv,pxrd48,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxep2,ft3GGBrgGeb,INTEGER,clinical_data/observation.csv,pxep2,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,High Blood Pressure History,YWrRTWPElnd,BOOLEAN,clinical_data/observation.csv,mhoccur_hbp,boolean,"copied; codes 555, 777 and 888 set to missing; 1 stored as true, 0 as false",,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd1,BCUo4XQm6la,INTEGER,clinical_data/observation.csv,pxrd1,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,sumrjkncf,mEOm68Qt0Rs,INTEGER,clinical_data/observation.csv,sumrjkncf,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,sumrjstage,bhiwvsaWwds,NUMBER,clinical_data/observation.csv,sumrjstage,copy,copied,,999=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,Food Security Q4,BvWB9h3lcBG,TEXT,clinical_data/observation.csv,pxfi4,sentinel,"copied; codes 555, 777 and 888 set to missing",,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,High Cholesterol History,VHUdKF0j7el,BOOLEAN,clinical_data/observation.csv,mhoccur_clsh,boolean,"copied; codes 555, 777 and 888 set to missing; 1 stored as true, 0 as false",,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,Food Security Q2,DvY2nOyreVv,TEXT,clinical_data/observation.csv,pxfi2,sentinel,"copied; codes 555, 777 and 888 set to missing",,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd17,pLpQCjhg4iu,INTEGER,clinical_data/observation.csv,pxrd17,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxhic8,sZGx1Dn4Zee,INTEGER,clinical_data/observation.csv,pxhic8,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,suvpdosfr,x10Ex53A32M,INTEGER,clinical_data/observation.csv,suvpdosfr,copy,copied,,999=Prefer not to answer
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxdhc7,vxVgDAreSPs,INTEGER,clinical_data/observation.csv,pxdhc7,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne16,gyrV8dy3riT,INTEGER,clinical_data/observation.csv,pxne16,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,Circulation Problems,CZRL9OaYsP6,BOOLEAN,clinical_data/observation.csv,mhoccur_circ,boolean,"copied; codes 555, 777 and 888 set to missing; 1 stored as true, 0 as false",,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,Stroke History,DMIgHFivepr,BOOLEAN,clinical_data/observation.csv,mhoccur_strk,boolean,"copied; codes 555, 777 and 888 set to missing; 1 stored as true, 0 as false",,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,dietscore,SHOwyMcI2o2,NUMBER,clinical_data/observation.csv,dietscore,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,dmlhex,e2TAVvxgvXe,INTEGER,clinical_data/observation.csv,dmlhex,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd20,zB0oyhVt87o,INTEGER,clinical_data/observation.csv,pxrd20,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd44,ov14dviUgZt,INTEGER,clinical_data/observation.csv,pxrd44,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxfi2,NZiYgESihsQ,INTEGER,clinical_data/observation.csv,pxfi2,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,cestl,IyxFcyiiJEd,INTEGER,clinical_data/observation.csv,cestl,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxep1,KioIJkpFBZ4,INTEGER,clinical_data/observation.csv,pxep1,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,suvptoage,utVIeBNRvPI,INTEGER,clinical_data/observation.csv,suvptoage,copy,copied,,999=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,ces6,FTACE5CDzLf,INTEGER,clinical_data/observation.csv,ces6,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxahc5,M3SwXUIWBiF,INTEGER,clinical_data/observation.csv,pxahc5,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne12,wtYX9cr0Wfq,INTEGER,clinical_data/observation.csv,pxne12,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd41,FLiNh78Y8aV,INTEGER,clinical_data/observation.csv,pxrd41,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,diet9,CJVa6aHxX4L,INTEGER,clinical_data/observation.csv,diet9,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,diet6,OGjvlyu8eID,INTEGER,clinical_data/observation.csv,diet6,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd15,W9reZwIjMPr,INTEGER,clinical_data/observation.csv,pxrd15,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,suwnkncf,yKu35n3b7pm,INTEGER,clinical_data/observation.csv,suwnkncf,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd11,toZmYhj2QBL,INTEGER,clinical_data/observation.csv,pxrd11,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,dmlvex,ZZpQpfCKnjc,INTEGER,clinical_data/observation.csv,dmlvex,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,paid_eng,JYx5tm8ktgB,INTEGER,clinical_data/observation.csv,paid_eng,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,subrdosfr,D47iBAgkmaI,NUMBER,clinical_data/observation.csv,subrdosfr,copy,copied,,999=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxhi1,MjqS4E5NCWS,INTEGER,clinical_data/observation.csv,pxhi1,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne2,DdwqVRTHERk,INTEGER,clinical_data/observation.csv,pxne2,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxhic2,QMOkUgJlQSb,INTEGER,clinical_data/observation.csv,pxhic2,copy,copied,,777=Prefer not to say;999=Not Sure
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxhic4,EY40wZmXyfw,INTEGER,clinical_data/observation.csv,pxhic4,copy,copied,,777=Prefer not to say;999=Not Sure
+field,mSxyjQ312Wn,Health & Lifestyle Survey,suwndosfr,Cr5WeCTLaZl,NUMBER,clinical_data/observation.csv,suwndosfr,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxdhc6,pLFyJjps0zh,INTEGER,clinical_data/observation.csv,pxdhc6,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,susmkstoage,LCR8hfRriwR,NUMBER,clinical_data/observation.csv,susmkstoage,copy,copied,,999=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd36,E9KVylIIaIU,INTEGER,clinical_data/observation.csv,pxrd36,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd46,I7yR0IIifgE,INTEGER,clinical_data/observation.csv,pxrd46,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,years_of_education,pCf22tzBzrd,NUMBER,clinical_data/measurement.csv or observation.csv,years_of_education,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,Typical Activity Level,q40fAraVNqT,TEXT,clinical_data/observation.csv,dmlact,sentinel,"copied; codes 555, 777 and 888 set to missing",,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,paid_scrd,LVH58EVIoiQ,INTEGER,clinical_data/observation.csv,paid_scrd,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd35,KdynOyxzgYH,INTEGER,clinical_data/observation.csv,pxrd35,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxfi4,D9kn1J5OYze,INTEGER,clinical_data/observation.csv,pxfi4,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,sumrjtrt,SvrCGDLKaf8,INTEGER,clinical_data/observation.csv,sumrjtrt,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,diet7,GYDbQafjoYj,INTEGER,clinical_data/observation.csv,diet7,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,Currently Smokes,A8U5okXkzl5,BOOLEAN,clinical_data/observation.csv,susmkcdur,boolean,"copied; codes 555, 777 and 888 set to missing; 1 stored as true, 0 as false",,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,food_insecurity_change_diet_frequency,l6P26KVfgTB,INTEGER,clinical_data/observation.csv,food_insecurity_change_diet_frequency,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,paid_dpr,Zwo1afJQj4S,INTEGER,clinical_data/observation.csv,paid_dpr,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,sumrjfr,mKUnPM6bJbJ,INTEGER,clinical_data/observation.csv,sumrjfr,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd6,FanU8dFJcET,INTEGER,clinical_data/observation.csv,pxrd6,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,sulqdosfr,xQiPYR0C7Wc,NUMBER,clinical_data/observation.csv,sulqdosfr,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd14,N3881EZhNXz,INTEGER,clinical_data/observation.csv,pxrd14,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,diet4,pbozZPFClGI,INTEGER,clinical_data/observation.csv,diet4,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,dmlfrveg,RSAvGZioAP4,INTEGER,clinical_data/observation.csv,dmlfrveg,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxfi1,ObURZXWDDG0,INTEGER,clinical_data/observation.csv,pxfi1,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,ces4,Qt0GBeDsG7G,INTEGER,clinical_data/observation.csv,ces4,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,dmlact,IR7YOVGjYzf,INTEGER,clinical_data/observation.csv,dmlact,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxahc7,mTp8bNa49J8,INTEGER,clinical_data/observation.csv,pxahc7,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne3,TuZObDWBDxk,INTEGER,clinical_data/observation.csv,pxne3,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,cl_maristat,nltszlN1fg0,TEXT,clinical_data/observation.csv,cl_maristat,copy,code replaced by its label,C51773=Married;C51774=Single;C51776=Divorced;C51775=Widowed;C53262=Domestic partner;C51777=Separated,777=Prefer not to say;888=Other
+field,mSxyjQ312Wn,Health & Lifestyle Survey,dri2,fkMFz58r72P,INTEGER,clinical_data/observation.csv,dri2,copy,copied,,99=Don't know
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxpa4,lvPDe2GEm2d,INTEGER,clinical_data/observation.csv,pxpa4,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd26,HGEHSxvGMSo,INTEGER,clinical_data/observation.csv,pxrd26,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,ces8,EJvezWiDdwG,INTEGER,clinical_data/observation.csv,ces8,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,paate,Ex7xzYQLWfj,NUMBER,clinical_data/observation.csv,paate,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd27,DAcxP9AcPSJ,INTEGER,clinical_data/observation.csv,pxrd27,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne6,Vne5zO0jbr6,INTEGER,clinical_data/observation.csv,pxne6,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,Food Security Q1,Y5X1YqWg21n,TEXT,clinical_data/observation.csv,pxfi1,sentinel,"copied; codes 555, 777 and 888 set to missing",,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,sualcage,ew3vKNzoRMS,NUMBER,clinical_data/observation.csv,sualcage,copy,copied,,999=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne7,Aewk7hFmxXu,INTEGER,clinical_data/observation.csv,pxne7,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxahc1,Nqk8uVumpFz,INTEGER,clinical_data/observation.csv,pxahc1,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,Diabetic Retinopathy,iq3UjrnvQ0F,BOOLEAN,clinical_data/observation.csv,mhoccur_pdr,boolean,"copied; codes 555, 777 and 888 set to missing; 1 stored as true, 0 as false",,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxahc10,wTWzPJNL3Ld,INTEGER,clinical_data/observation.csv,pxahc10,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,Heart Attack History,u5mSoyPstUe,BOOLEAN,clinical_data/observation.csv,mhoccur_mi,boolean,"copied; codes 555, 777 and 888 set to missing; 1 stored as true, 0 as false",,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne4,NyK5ZnnE8X4,INTEGER,clinical_data/observation.csv,pxne4,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxahc8,oZLPOcNAwSv,INTEGER,clinical_data/observation.csv,pxahc8,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd8,XkkF9ywwmYP,INTEGER,clinical_data/observation.csv,pxrd8,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd47,rwZAV6Za2mM,INTEGER,clinical_data/observation.csv,pxrd47,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,dmledu,tNElnfjxJIy,INTEGER,clinical_data/observation.csv,dmledu,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,dmlgrain,HieFVxKEMq4,INTEGER,clinical_data/observation.csv,dmlgrain,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxpa2,TMj1Ma0UoFF,INTEGER,clinical_data/observation.csv,pxpa2,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd29,CBdiydYf3MQ,INTEGER,clinical_data/observation.csv,pxrd29,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,paidscore,dcG1GxlsARh,NUMBER,clinical_data/observation.csv,paidscore,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxhic1,blNB0ozKMZW,INTEGER,clinical_data/observation.csv,pxhic1,copy,copied,,777=Prefer not to say;999=Not Sure
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne9,WaoTprTOEO8,INTEGER,clinical_data/observation.csv,pxne9,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd50,gPGumgwvrtY,INTEGER,clinical_data/observation.csv,pxrd50,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,diet3,EvLtJ9ZqFwu,INTEGER,clinical_data/observation.csv,diet3,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,fh_dm2ptsp,TEnbdwf6tb3,INTEGER,clinical_data/observation.csv,fh_dm2ptsp,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,moca_total_score_time,pHhrji3UusQ,NUMBER,clinical_data/measurement.csv or observation.csv,moca_total_score_time,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxahc4,VxjwmWEcnrD,INTEGER,clinical_data/observation.csv,pxahc4,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,ces1,xZ73yeg24gu,INTEGER,clinical_data/observation.csv,ces1,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxed1,vb5NnYJzXIG,NUMBER,clinical_data/observation.csv,pxed1,copy,copied,,555=Don't Know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxahc2,xiuIAakeAUO,INTEGER,clinical_data/observation.csv,pxahc2,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,dmlfeet,cJbVf9yEy7v,INTEGER,clinical_data/observation.csv,dmlfeet,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,diet5,EM9I8CxldlF,INTEGER,clinical_data/observation.csv,diet5,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,cage,eHsJJpsW0h7,NUMBER,clinical_data/observation.csv,cage,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,suvptoyr,fgtLXcPIn3L,NUMBER,clinical_data/observation.csv,suvptoyr,copy,copied,,999=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,dmlpor,JCXErQdVW6b,INTEGER,clinical_data/observation.csv,dmlpor,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,c184390,wQcHaRzK5Mg,INTEGER,clinical_data/observation.csv,c184390,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd54,yL09afXqHkV,INTEGER,clinical_data/observation.csv,pxrd54,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,sulqkncf,FiRl2OlH5ra,INTEGER,clinical_data/observation.csv,sulqkncf,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd38,eU1JYaVp6Gs,INTEGER,clinical_data/observation.csv,pxrd38,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,suvpkncf1,K1q0cmH4PQe,INTEGER,clinical_data/observation.csv,suvpkncf1,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxdhc2,hvPDhp4oIS1,INTEGER,clinical_data/observation.csv,pxdhc2,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne5,colc7kS24aK,INTEGER,clinical_data/observation.csv,pxne5,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd34,O2FxgCBmCNF,INTEGER,clinical_data/observation.csv,pxrd34,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,ces9,DKBWGHRJROl,INTEGER,clinical_data/observation.csv,ces9,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxdhc1,iG3E6oYRiHX,INTEGER,clinical_data/observation.csv,pxdhc1,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,dmlmd,LSOAPbZJXT4,INTEGER,clinical_data/observation.csv,dmlmd,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne15,cZRXWU9eZDc,INTEGER,clinical_data/observation.csv,pxne15,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,paid_cml,BDyQOMQ2Tle,INTEGER,clinical_data/observation.csv,paid_cml,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,Obesity History,Me1z6JJcfOJ,BOOLEAN,clinical_data/observation.csv,mhoccur_obs,boolean,"copied; codes 555, 777 and 888 set to missing; 1 stored as true, 0 as false",,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd23,ysbcWCVKCSU,INTEGER,clinical_data/observation.csv,pxrd23,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd25,YBIb1Rk1HRM,INTEGER,clinical_data/observation.csv,pxrd25,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd31,AdJIHqtmpBo,INTEGER,clinical_data/observation.csv,pxrd31,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,Ever Consumed Alcohol,JRIg6QjcwIA,BOOLEAN,clinical_data/observation.csv,sualckncf,boolean,"copied; codes 555, 777 and 888 set to missing; 1 stored as true, 0 as false",,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne11,zHqFcsBlg3k,INTEGER,clinical_data/observation.csv,pxne11,copy,copied,,555=Don't know / unsure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,diet8,rQe7eDt1jZJ,INTEGER,clinical_data/observation.csv,diet8,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd52,i2KPfyj9Wtl,INTEGER,clinical_data/observation.csv,pxrd52,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,Smoked 100+ Cigarettes Lifetime,ct3X13npgW2,BOOLEAN,clinical_data/observation.csv,susmkncf,boolean,"copied; codes 555, 777 and 888 set to missing; 1 stored as true, 0 as false",,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd37,WR42XUpDFGC,INTEGER,clinical_data/observation.csv,pxrd37,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd33,QwlsnFIcG5I,INTEGER,clinical_data/observation.csv,pxrd33,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,subrkncf,uFjMKwukXxj,INTEGER,clinical_data/observation.csv,subrkncf,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd3,UtrvMcYhvnk,INTEGER,clinical_data/observation.csv,pxrd3,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxji2,GggPmNGJ80m,INTEGER,clinical_data/observation.csv,pxji2,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd2,HaP2f9qHQzL,INTEGER,clinical_data/observation.csv,pxrd2,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxdhc4,tu9u52GjNdw,INTEGER,clinical_data/observation.csv,pxdhc4,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd5,l2NBVrqf3lp,INTEGER,clinical_data/observation.csv,pxrd5,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd13,AY25JNV4dnm,INTEGER,clinical_data/observation.csv,pxrd13,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd28,SRCdFHyxLlD,INTEGER,clinical_data/observation.csv,pxrd28,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd18,m0lXhp3Xhg9,INTEGER,clinical_data/observation.csv,pxrd18,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxahc9,VCgYOKUDxDd,INTEGER,clinical_data/observation.csv,pxahc9,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxhic3,GBezAqy9qLH,INTEGER,clinical_data/observation.csv,pxhic3,copy,copied,,777=Prefer not to say;999=Not Sure
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxhic5,Vzwr0VijBGt,INTEGER,clinical_data/observation.csv,pxhic5,copy,copied,,777=Prefer not to say;999=Not Sure
+field,mSxyjQ312Wn,Health & Lifestyle Survey,dmlsugar,Y1pZWZMkDh7,INTEGER,clinical_data/observation.csv,dmlsugar,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd30,CPVJW1le91A,INTEGER,clinical_data/observation.csv,pxrd30,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,diet1,GuSjgd8SouZ,INTEGER,clinical_data/observation.csv,diet1,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxpa3,zIEsoRAVev9,INTEGER,clinical_data/observation.csv,pxpa3,copy,copied,,555=Don't know;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,ces7,IR2foc2H1me,INTEGER,clinical_data/observation.csv,ces7,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne17,Pjt6MgQBxsD,INTEGER,clinical_data/observation.csv,pxne17,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxhi2,AbdspQcpIMX,INTEGER,clinical_data/observation.csv,pxhi2,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxrd22,tQMIKUanmb1,INTEGER,clinical_data/observation.csv,pxrd22,copy,copied,,777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,pxne13,uJXWIlToDKo,INTEGER,clinical_data/observation.csv,pxne13,copy,copied,,555=Don't know/Not sure;777=Prefer not to say
+field,mSxyjQ312Wn,Health & Lifestyle Survey,ces10,aU2Nwy2SZf1,INTEGER,clinical_data/observation.csv,ces10,copy,copied,,
+field,mSxyjQ312Wn,Health & Lifestyle Survey,diet2,nciUd2ooZOh,INTEGER,clinical_data/observation.csv,diet2,copy,copied,,777=Prefer not to say
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,viaoscyl,cQXphZHSfe5,NUMBER,clinical_data/measurement.csv,viaoscyl,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_nt_probnp,eGeCRymxNZ5,NUMBER,clinical_data/measurement.csv,import_nt_probnp,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,lbscat_mch,prqOdvUQ2Ye,NUMBER,clinical_data/measurement.csv,lbscat_mch,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,viaodplog,Ur0MOVDkHgQ,NUMBER,clinical_data/measurement.csv,viaodplog,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_creatinine,plFEHEJbREI,NUMBER,clinical_data/measurement.csv,import_creatinine,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,lbscat_hct,fvdD2Bls8oy,NUMBER,clinical_data/measurement.csv,lbscat_hct,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,subtraction_time,eBxVgvSv7R0,NUMBER,clinical_data/measurement.csv or observation.csv,subtraction_time,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,mlcsosmiss,hwsKGvhPy8b,NUMBER,clinical_data/measurement.csv,mlcsosmiss,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_carbon_dioxide_total,HZgAu5OZO5J,NUMBER,clinical_data/measurement.csv,import_carbon_dioxide_total,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,plcsoslog,liWFSq0lWkS,NUMBER,clinical_data/measurement.csv,plcsoslog,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,repetition_time,dfO3no3w53k,NUMBER,clinical_data/measurement.csv or observation.csv,repetition_time,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_potassium,TMutH7fuhhG,NUMBER,clinical_data/measurement.csv,import_potassium,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_troponin_t,LLTxZAOv6dO,NUMBER,clinical_data/measurement.csv,import_troponin_t,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,fluency_language,fz9V96WcDRS,NUMBER,clinical_data/measurement.csv or observation.csv,fluency_language,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_sodium,hSg17XZ5hmW,NUMBER,clinical_data/measurement.csv,import_sodium,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_alkaline_phosphatase,Umzkk9ZYFn0,NUMBER,clinical_data/measurement.csv,import_alkaline_phosphatase,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,lbscat_mchc,cdvJXQYhiUs,NUMBER,clinical_data/measurement.csv,lbscat_mchc,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,lbscat_a1c,vMCKJNgWVuX,NUMBER,clinical_data/measurement.csv,lbscat_a1c,copy,copied; despite its name this is hemoglobin in g/dL. HbA1c is import_hba1c,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,lettera,N7n0PLeTOdn,NUMBER,clinical_data/measurement.csv or observation.csv,lettera,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_urine_creatinine,zovbn7Db8Wp,NUMBER,clinical_data/measurement.csv,import_urine_creatinine,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,msslffl,eFB6IbhNn1N,NUMBER,clinical_data/measurement.csv,msslffl,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_globulin_total,c2mo0AlM022,NUMBER,clinical_data/measurement.csv,import_globulin_total,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_alt_got,hxYRdCujd1T,NUMBER,clinical_data/measurement.csv,import_alt_got,copy,copied; AI-READI documentation lists this field as ALT (GPT),,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,viaodcyl,IaJo8ywygVe,NUMBER,clinical_data/measurement.csv,viaodcyl,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,moca_total_score,tjC6929LSWm,NUMBER,clinical_data/measurement.csv or observation.csv,moca_total_score,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_buncreatinineratio,KwzlPOx58Nb,NUMBER,clinical_data/measurement.csv,import_buncreatinineratio,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_a_g_ratio,M8kuCrvywyS,NUMBER,clinical_data/measurement.csv,import_a_g_ratio,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,moca_abstraction,s491T37gCr4,NUMBER,clinical_data/measurement.csv or observation.csv,moca_abstraction,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_urine_albumin,YsnVjw0IGoB,NUMBER,clinical_data/measurement.csv,import_urine_albumin,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,cube_visuospatial_executive,Scm6l3MtT8p,NUMBER,clinical_data/measurement.csv or observation.csv,cube_visuospatial_executive,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_c_peptide,wUNMGWaW21Q,NUMBER,clinical_data/measurement.csv,import_c_peptide,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_glucose,vXsbHLUuFMs,NUMBER,clinical_data/measurement.csv,import_glucose,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,lettera_time,WDQkwWcJOWE,NUMBER,clinical_data/measurement.csv or observation.csv,lettera_time,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,fluency_language_time,wO3v1SsajwX,NUMBER,clinical_data/measurement.csv or observation.csv,fluency_language_time,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,memory_trial1,cdaR8JLxUeH,NUMBER,clinical_data/measurement.csv or observation.csv,memory_trial1,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_hba1c,ELvtgDLzFT8,NUMBER,clinical_data/measurement.csv,import_hba1c,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,plcsosfcl,RZt1WBn6ShY,NUMBER,clinical_data/measurement.csv,plcsosfcl,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,mssrffl,ud75wjJPfoB,NUMBER,clinical_data/measurement.csv,mssrffl,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,moca_orientation,mbkhxZWLtMz,NUMBER,clinical_data/measurement.csv or observation.csv,moca_orientation,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_calcium,AVrrayvPYRR,NUMBER,clinical_data/measurement.csv,import_calcium,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,plcsosmiss,mUlapWGMPng,NUMBER,clinical_data/measurement.csv,plcsosmiss,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,viaodmscore,vah9BeK5hOZ,NUMBER,clinical_data/measurement.csv,viaodmscore,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_bilirubin_total,PDPA5LGVHLt,NUMBER,clinical_data/measurement.csv,import_bilirubin_total,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,naming_time,dWHETL3B1kN,NUMBER,clinical_data/measurement.csv or observation.csv,naming_time,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_hdl_cholesterol,sTY2ISRf5jl,NUMBER,clinical_data/measurement.csv,import_hdl_cholesterol,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,viaodpscore,usR63juXxgV,NUMBER,clinical_data/measurement.csv,viaodpscore,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_chloride,Ls59hPABVqo,NUMBER,clinical_data/measurement.csv,import_chloride,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,viaodmlog,K7nNeM5vwid,NUMBER,clinical_data/measurement.csv,viaodmlog,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,viaosmlog,bCT06NfdLAp,NUMBER,clinical_data/measurement.csv,viaosmlog,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,viaosplog,ULQYtnsSuJH,NUMBER,clinical_data/measurement.csv,viaosplog,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,mlcsodlog,NQ5BPExVB7I,NUMBER,clinical_data/measurement.csv,mlcsodlog,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,viaodaxi,NBiV7laUcdP,NUMBER,clinical_data/measurement.csv,viaodaxi,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,clock_visuospatial_executive,CixtyZJkCoi,NUMBER,clinical_data/measurement.csv or observation.csv,clock_visuospatial_executive,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,lbscat_mcv,YBaVT5m13GG,NUMBER,clinical_data/measurement.csv,lbscat_mcv,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,mlcsoslog,pIU6dKGoAfv,NUMBER,clinical_data/measurement.csv,mlcsoslog,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,mlcsodmiss,dVvaJiQXTZh,NUMBER,clinical_data/measurement.csv,mlcsodmiss,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,delayed_recall_with_no_clue_time,zteSTI5F0x7,NUMBER,clinical_data/measurement.csv or observation.csv,delayed_recall_with_no_clue_time,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,viaodsph,OSdCGXZk0xU,NUMBER,clinical_data/measurement.csv,viaodsph,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,memory_trial2,BXy2aUhPULf,NUMBER,clinical_data/measurement.csv or observation.csv,memory_trial2,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,viaospscore,hptd5P4yCSW,NUMBER,clinical_data/measurement.csv,viaospscore,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,memory_trial1_time,dIdE01Icm7P,NUMBER,clinical_data/measurement.csv or observation.csv,memory_trial1_time,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,moca_orientation_time,RKe9NzZdIb7,NUMBER,clinical_data/measurement.csv or observation.csv,moca_orientation_time,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,trails_visuospatial_executive,ABL1YcPpjmE,NUMBER,clinical_data/measurement.csv or observation.csv,trails_visuospatial_executive,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_ldl_cholesterol,goIw4En8wfx,NUMBER,clinical_data/measurement.csv,import_ldl_cholesterol,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,trails_visuospatial_executive_time,bmeEtAFwFCc,NUMBER,clinical_data/measurement.csv or observation.csv,trails_visuospatial_executive_time,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_protein_total,gLhnzOtCYJf,NUMBER,clinical_data/measurement.csv,import_protein_total,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,lbscat_rbc,j3nouADxkNH,NUMBER,clinical_data/measurement.csv,lbscat_rbc,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,mlcsodfcl,nYPIeRXA9sk,NUMBER,clinical_data/measurement.csv,mlcsodfcl,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,moca_combined_mis_score,IBKSFSlDqOd,NUMBER,clinical_data/measurement.csv or observation.csv,moca_combined_mis_score,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_bun,plWPRUutN1z,NUMBER,clinical_data/measurement.csv,import_bun,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,lbscat_plt,RbJxEhpzvae,NUMBER,clinical_data/measurement.csv,lbscat_plt,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,repetition,OyaIO3X11XK,NUMBER,clinical_data/measurement.csv or observation.csv,repetition,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,digitspan_time,f3N5dy2shdo,NUMBER,clinical_data/measurement.csv or observation.csv,digitspan_time,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,cube_visuospatial_executive_time,V3F5EpnncJq,NUMBER,clinical_data/measurement.csv or observation.csv,cube_visuospatial_executive_time,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,memory_trial2_time,DwQP79jILts,NUMBER,clinical_data/measurement.csv or observation.csv,memory_trial2_time,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_ast_got,AomonvbpkMP,NUMBER,clinical_data/measurement.csv,import_ast_got,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,lbscat_wbc,rmk0Q1Cxxwy,NUMBER,clinical_data/measurement.csv,lbscat_wbc,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,viaosaxi,tjFgLPHPAh5,NUMBER,clinical_data/measurement.csv,viaosaxi,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,plcsodfcl,vtOF3KlMD5B,NUMBER,clinical_data/measurement.csv,plcsodfcl,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,moca_abstraction_time,k1H2VrdEaZW,NUMBER,clinical_data/measurement.csv or observation.csv,moca_abstraction_time,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,viaosmscore,FcLRfXPEpMz,NUMBER,clinical_data/measurement.csv,viaosmscore,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,naming,tCVOhyaDavg,NUMBER,clinical_data/measurement.csv or observation.csv,naming,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_triglycerides,Mlb4PDKcJQF,NUMBER,clinical_data/measurement.csv,import_triglycerides,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,lbscat_rdw,JGgUuDeYNaT,NUMBER,clinical_data/measurement.csv,lbscat_rdw,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,plcsodmiss,xnBfcoHJKsI,NUMBER,clinical_data/measurement.csv,plcsodmiss,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_total_cholesterol,peqInCedWKb,NUMBER,clinical_data/measurement.csv,import_total_cholesterol,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,plcsodlog,E2ABqaGUCiu,NUMBER,clinical_data/measurement.csv,plcsodlog,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,digitspan,iGVM78tSelM,NUMBER,clinical_data/measurement.csv or observation.csv,digitspan,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_crp_hs,dnhCM0djNvM,NUMBER,clinical_data/measurement.csv,import_crp_hs,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_insulin,vAf5Vxid9rG,NUMBER,clinical_data/measurement.csv,import_insulin,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,subtraction,fKn6avo1yOK,NUMBER,clinical_data/measurement.csv or observation.csv,subtraction,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,viaossph,Ph2pVUcSqYK,NUMBER,clinical_data/measurement.csv,viaossph,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,import_albumin,W92Kn1HaMm0,NUMBER,clinical_data/measurement.csv,import_albumin,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,mlcsosfcl,RzzzjSMjl98,NUMBER,clinical_data/measurement.csv,mlcsosfcl,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,clock_visuospatial_executive_time,LSH5QO9rbq2,NUMBER,clinical_data/measurement.csv or observation.csv,clock_visuospatial_executive_time,copy,copied,,
+field,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,delayed_recall_with_no_clue,uMzkfyWk7Cm,NUMBER,clinical_data/measurement.csv or observation.csv,delayed_recall_with_no_clue,copy,copied,,
+field,Ecq1N4NMOGE,Medications - Current,cm_act,tUazv3GUaTH,INTEGER,clinical_data/observation.csv,cm_act,copy,copied,,99=Don't know/not sure;777=Decline to answer
+field,Ecq1N4NMOGE,Medications - Current,cmtrt_insln,RWg3CFmPEdN,INTEGER,clinical_data/observation.csv,cmtrt_insln,copy,copied,,
+field,Ecq1N4NMOGE,Medications - Current,cm_ant,nY4Nd4FCE9k,INTEGER,clinical_data/observation.csv,cm_ant,copy,copied,,99=Don't know/not sure;777=Decline to answer
+field,Ecq1N4NMOGE,Medications - Current,cm_slp,UJscN7f64tS,INTEGER,clinical_data/observation.csv,cm_slp,copy,copied,,99=Don't know/not sure;777=Decline to answer
+field,Ecq1N4NMOGE,Medications - Current,cmtrt_lfst,fYm8GMZh9c3,INTEGER,clinical_data/observation.csv,cmtrt_lfst,copy,copied,,
+field,Ecq1N4NMOGE,Medications - Current,cm_asp,eWmSVIf0PPz,INTEGER,clinical_data/observation.csv,cm_asp,copy,copied,,99=Don't know/not sure;777=Decline to answer
+field,Ecq1N4NMOGE,Medications - Current,cm_dcg,nVffAe6tCtP,INTEGER,clinical_data/observation.csv,cm_dcg,copy,copied,,99=Don't know/not sure;777=Decline to answer
+field,Ecq1N4NMOGE,Medications - Current,cm_ibp,d0qsRn0xUco,INTEGER,clinical_data/observation.csv,cm_ibp,copy,copied,,99=Don't know/not sure;777=Decline to answer
+field,Ecq1N4NMOGE,Medications - Current,cmtrt_a1c,Wy3fag4bkqr,INTEGER,clinical_data/observation.csv,cmtrt_a1c,copy,copied,,
+field,Ecq1N4NMOGE,Medications - Current,cmtrt_glcs,P6PGKdmnIjR,INTEGER,clinical_data/observation.csv,cmtrt_glcs,copy,copied,,
+field,WInjYXeubkb,Device & Sensor Metadata,env_n_observations,ox13rGub6Xl,NUMBER,environment/manifest.tsv,number_of_observations,copy,copied,,
+field,WInjYXeubkb,Device & Sensor Metadata,env_sensor_location,rp8hAnvHOQL,TEXT,environment/manifest.tsv,sensor_location,copy,copied,,
+field,WInjYXeubkb,Device & Sensor Metadata,act_wrist_worn_on,Sr3RRjpoKgS,TEXT,wearable_activity_monitor/manifest.tsv,wrist_worn_on,copy,copied,,
+field,WInjYXeubkb,Device & Sensor Metadata,act_duration_days,IgqHAobQpB1,NUMBER,wearable_activity_monitor/manifest.tsv,sensor_sampling_duration_days,copy,copied,,
+field,WInjYXeubkb,Device & Sensor Metadata,act_dominant_hand,DM7ziXVsgKv,TEXT,wearable_activity_monitor/manifest.tsv,dominant_hand,copy,copied,,
+field,WInjYXeubkb,Device & Sensor Metadata,env_duration_days,QswGdMDTSCn,NUMBER,environment/manifest.tsv,sensor_sampling_extent_in_days,copy,copied,,
+field,Z7Gdp0CXP9K,CGM Summary,Sensor Wear Duration (days),nFX7TOrPMf7,NUMBER,wearable_blood_glucose/manifest.tsv,glucose_sensor_sampling_duration_days,copy,copied,,
+field,Z7Gdp0CXP9K,CGM Summary,Glucose Reading Count,lMsHarAJOCB,NUMBER,wearable_blood_glucose/manifest.tsv,glucose_level_record_count,copy,copied,,
+field,Z7Gdp0CXP9K,CGM Summary,Average Glucose Level (mg/dL),U3FPuRIlPxU,NUMBER,wearable_blood_glucose/manifest.tsv,average_glucose_level_mg_dl,copy,copied,,
+attribute,,,Marital Status,DH8xIZM1JRc,TEXT,clinical_data/observation.csv,cl_maristat,sentinel,"codes 555, 777 and 888 set to missing",,
+attribute,,,Recommended ML Train/Val/Test Split,PvsjaSS8VFg,TEXT,participants.tsv,recommended_split,copy,copied,,
+attribute,,,Pre-Diabetes Status,RuVdYXye4JS,BOOLEAN,clinical_data/observation.csv,mhterm_predm,boolean,"1 stored as true, 0 as false",,
+attribute,,,Type 2 Diabetes Status (self-reported),S6OLkTkx9NI,BOOLEAN,clinical_data/observation.csv,mhterm_dm2,boolean,"1 stored as true, 0 as false",,
+attribute,,,Year of Birth,SArnVgxwvqc,NUMBER,clinical_data/person.csv,year_of_birth,copy,copied,,
+attribute,,,Family History - Parent T2D,nOy4CqpIqK3,BOOLEAN,clinical_data/observation.csv,fh_dm2pt,boolean,"1 stored as true, 0 as false",,
+attribute,,,AI-READI Person ID,oFbmOHnKYaX,TEXT,participants.tsv,person_id,copy,copied,,
+attribute,,,Diabetes Severity Group,oV911xCZkwP,TEXT,participants.tsv,study_group,copy,copied,,
+attribute,,,Clinical Recruitment Site,yx9G81aSQHq,TEXT,participants.tsv,clinical_site,copy,copied; also sets the organisation unit,,
+attribute,,,Family History - Sibling T2D,zw9iEU1jjQK,BOOLEAN,clinical_data/observation.csv,fh_dm2sb,boolean,"1 stored as true, 0 as false",,
+event_date,pPnmbpD0ezN,Vitals & Measurements,event date,,DATE,participants.tsv,study_visit_date,study_visit_date,the participant's study visit date,,
+event_date,mSxyjQ312Wn,Health & Lifestyle Survey,event date,,DATE,participants.tsv,study_visit_date,study_visit_date,the participant's study visit date,,
+event_date,A9VtcZJAQNt,Clinical Laboratory & Assessment Measurements,event date,,DATE,the stage's own rows in clinical_data,measurement_date or observation_date,earliest_source_row_date,earliest date among the participant's source rows of the stage,,
+event_date,Ecq1N4NMOGE,Medications - Current,event date,,DATE,the stage's own rows in clinical_data,measurement_date or observation_date,earliest_source_row_date,earliest date among the participant's source rows of the stage,,
+event_date,WInjYXeubkb,Device & Sensor Metadata,event date,,DATE,participants.tsv,study_visit_date,study_visit_date,the participant's study visit date,,
+event_date,Z7Gdp0CXP9K,CGM Summary,event date,,DATE,participants.tsv,study_visit_date,study_visit_date,the participant's study visit date,,
+enrollment_date,,,enrollment date and incident date,,DATE,participants.tsv,study_visit_date,study_visit_date,the participant's study visit date,,

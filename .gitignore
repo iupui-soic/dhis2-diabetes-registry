@@ -18,6 +18,9 @@ credentials.json
 *_checkpoint.json
 *_checkpoint_*.json
 stratified_sample_mismatches.json
+core_stage_mismatches.json
+core_stage_loader_diff.json
+core_stage_backup_*.json
 *.pre-audit-backup
 stage_count_cache.json
 metadata_uid_cache.json
